@@ -1,0 +1,3823 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="bfzy-build" content="2026-12-08 22:29:59">
+<script>window.__BFZY_BUILD__="2026-12-08 22:29:59";</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>半分纸艺 · 报价预算订单系统</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234472C4'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23fff' font-family='Microsoft YaHei,sans-serif'%3E半%3C/text%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+/* ============================================================
+   半分纸艺 · 报价预算订单系统  —  样式
+   版式依据《报价表-预算表-订单表.pptx》设计稿
+   ============================================================ */
+:root{
+  --blue:#4472C4;
+  --blue-dark:#2F5597;
+  --blue-deep:#1F3864;
+  --blue-mid:#8EAADB;
+  --blue-line:#B4C6E7;
+  --blue-light:#D9E2F3;
+  --blue-pale:#EEF3FA;
+  --orange:#ED7D31;
+  --orange-dark:#C55A11;
+  --orange-soft:#FCE9DC;
+  --red:#C00000;
+  --red-soft:#FBE9E9;
+  --green:#2E7D4F;
+  --ink:#16233C;
+  --ink2:#3A4A63;
+  --muted:#5B6B85;
+  --faint:#93A3BE;
+  --line:#C9D6EA;
+  --line-soft:#E2EAF6;
+  --bg:#F1F4FA;
+  --card:#fff;
+  --shadow:0 1px 2px rgba(24,44,80,.06),0 4px 16px rgba(24,44,80,.06);
+  --radius:8px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:14px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);min-height:100vh;
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+::placeholder{color:var(--faint);opacity:1}
+a{color:var(--blue);text-decoration:none}
+[hidden]{display:none !important}
+
+/* ---------------- 顶栏 ---------------- */
+.brandbar{
+  display:flex;align-items:center;gap:12px;padding:6px 14px;background:#fff;
+  border-bottom:1px solid var(--line-soft);
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--blue-dark);font-size:14px;white-space:nowrap}
+.brand .logo{width:26px;height:26px;border-radius:7px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
+.brand .tagline{font-weight:600;color:var(--faint);font-size:11.5px;letter-spacing:1px}
+.brandbar .r{margin-left:auto;display:flex;align-items:center;gap:7px}
+.sync{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;
+  border-radius:99px;background:#F0FBF6;color:#0A8F66;border:1px solid #C6EDDC;white-space:nowrap;
+}
+.sync i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 1.8s infinite}
+.sync.err{background:#FFF4F5;color:#E04256;border-color:#FFD3D8}
+.sync em{font-style:normal}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ---------------- 一级页签 ---------------- */
+.maintabs{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-bottom:2px solid var(--blue)}
+.maintab{
+  padding:15px 6px;font-size:26px;font-weight:700;letter-spacing:7px;color:#0E1A2E;
+  background:#fff;border-right:1.5px solid var(--blue);border-top:1.5px solid var(--blue);
+  transition:background .15s,color .15s;text-indent:7px;
+}
+.maintab:first-child{border-left:1.5px solid var(--blue)}
+.maintab:hover{background:var(--blue-pale)}
+.maintab.active{background:var(--blue);color:#fff}
+.maintab.active:hover{background:var(--blue-dark)}
+
+/* ---------------- 二级页签 ---------------- */
+.subbar{
+  display:flex;align-items:stretch;background:#fff;border:1.5px solid var(--blue);border-top:0;
+  margin-bottom:12px;min-height:42px;
+}
+.subtab{
+  padding:9px 26px;font-size:15.5px;font-weight:700;color:var(--ink);background:#fff;
+  border-right:1px solid var(--blue-line);transition:background .15s,color .15s;white-space:nowrap;
+}
+.subtab:hover{background:var(--blue-pale);color:var(--blue-dark)}
+.subtab.active{background:var(--orange);color:#fff}
+.subtab.active:hover{background:var(--orange-dark)}
+.subbar-r{margin-left:auto;display:flex;align-items:center;gap:7px;padding:0 9px;flex-wrap:wrap}
+.vtabs{display:inline-flex;border:1px solid var(--blue-line);border-radius:6px;overflow:hidden}
+.vtab{padding:5px 15px;font-size:13px;font-weight:700;color:var(--blue-dark);background:#fff;border-right:1px solid var(--blue-line)}
+.vtab:last-child{border-right:0}
+.vtab:hover{background:var(--blue-pale)}
+.vtab.active{background:var(--blue);color:#fff}
+.otab{padding:5px 18px;font-size:13px;font-weight:700;color:var(--blue-dark);background:#fff;border-right:1px solid var(--blue-line)}
+.otab:last-child{border-right:0}
+.otab:hover{background:var(--blue-pale)}
+.otab.active{background:var(--blue);color:#fff}
+
+main{padding:0 14px 40px}
+
+/* ---------------- 按钮 ---------------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 15px;border-radius:6px;
+  font-size:13px;font-weight:700;border:1px solid var(--blue);color:var(--blue);background:#fff;
+  white-space:nowrap;transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
+}
+.btn:hover{background:var(--blue-pale)}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.btn.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.orange:hover{background:var(--orange-dark);border-color:var(--orange-dark)}
+.btn.red{background:#fff;border-color:#E0A3A3;color:var(--red)}
+.btn.red:hover{background:var(--red-soft);border-color:var(--red)}
+.btn.solid-red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.solid-red:hover{background:#A50000}
+.btn.ghost{border-color:#C9D6EA;color:var(--muted)}
+.btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn.tiny{padding:4px 10px;font-size:12px;border-radius:5px}
+.btn.sm{padding:5px 11px;font-size:12.5px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ---------------- 卡片 / 工具行 ---------------- */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px}
+.card-body{padding:12px 14px}
+.toolrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.toolrow .grow{flex:1;min-width:0}
+.muted{color:var(--muted);font-size:12.5px}
+.chk{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;user-select:none}
+.chk input{width:15px;height:15px;accent-color:var(--blue);cursor:pointer}
+
+.input,.select,.textarea{
+  width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 10px;background:#fff;
+  font-size:13.5px;outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(68,114,196,.14)}
+.search{position:relative;flex:1;min-width:200px;max-width:380px}
+.search input{padding-left:11px}
+.scroll{overflow:auto}
+
+/* ---------------- 通用表格 ---------------- */
+.grid{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff}
+.grid th,.grid td{border:1px solid var(--line);padding:7px 9px;vertical-align:middle;word-break:break-word}
+.grid thead th{background:var(--blue);color:#fff;font-weight:700;font-size:13px;text-align:center;letter-spacing:.5px}
+.grid tbody tr:nth-child(even){background:#FAFCFF}
+.grid td.center{text-align:center}
+.grid td.num{text-align:right;font-variant-numeric:tabular-nums}
+.money{font-weight:800;color:var(--blue-dark);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11.5px;background:var(--blue-light);color:var(--blue-deep);font-weight:700}
+.tag.green{background:#E1F3E7;color:var(--green)}
+.tag.orange{background:var(--orange-soft);color:var(--orange-dark)}
+.empty{text-align:center;padding:44px 18px;color:var(--faint);font-size:13.5px;line-height:1.9}
+
+/* ---------------- 报价记录 ---------------- */
+.rec{display:flex;background:#fff;border:1.5px solid var(--blue);margin-bottom:16px;border-radius:3px;overflow:hidden}
+.rec-photo{
+  flex:0 0 196px;border-right:1.5px solid var(--blue);padding:9px;display:flex;flex-direction:column;gap:6px;background:#fff;
+}
+.phbox{
+  flex:1;min-height:170px;border-radius:12px;background:var(--blue);
+  display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:5px;padding:9px;
+  cursor:pointer;color:#fff;font-size:15px;font-weight:700;letter-spacing:2px;transition:background .15s;
+}
+.phbox:hover{background:var(--blue-dark)}
+.phbox.has{background:var(--blue-pale);border:1px dashed var(--blue-line);align-content:flex-start;justify-content:flex-start}
+.phbox .ph-hint{width:100%;text-align:center;font-size:11px;color:var(--faint);font-weight:600;letter-spacing:0;margin-top:6px}
+.rec-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.rec-bar{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--blue-line);background:var(--blue-pale);flex-wrap:wrap}
+.rec-bar .grow{flex:1}
+.rec-total{font-size:15px;font-weight:800;color:var(--orange-dark);font-variant-numeric:tabular-nums}
+.rec-total b{font-size:17px}
+
+.qtable{width:100%;border-collapse:collapse;table-layout:fixed}
+.qtable th,.qtable td{border:1px solid var(--blue-line);padding:0;vertical-align:middle}
+.qtable thead th{background:var(--blue);color:#fff;height:50px;padding:4px 9px;text-align:left;font-weight:700}
+.qtable thead th .cl{display:block;font-size:11px;font-weight:600;opacity:.8;line-height:1.3;letter-spacing:.5px}
+.qtable thead th input{width:100%;border:0;background:transparent;color:#fff;font-size:14px;font-weight:700;outline:none;padding:1px 0}
+.qtable thead th input::placeholder{color:rgba(255,255,255,.5);font-weight:600}
+.qtable td.cell{padding:5px 9px;background:#fff}
+.qtable td.cell .cl{display:block;font-size:10.5px;font-weight:700;color:var(--blue-dark);opacity:.75;margin-bottom:2px;letter-spacing:.5px}
+.qtable td.cell input{width:100%;border:0;background:transparent;outline:none;font-size:13.5px;padding:3px 0;border-bottom:1px dashed transparent}
+.qtable td.cell input:focus{background:var(--blue-pale);border-bottom-color:var(--blue);border-radius:2px}
+.qtable td.price{padding:5px 9px;background:#FFF9F3}
+.qtable td.price .cl{color:var(--orange-dark)}
+.qtable td.price input{font-size:21px;font-weight:800;color:var(--orange-dark);font-variant-numeric:tabular-nums;text-align:left}
+.qtable td.sel{width:30px;text-align:center;background:var(--blue-pale)}
+.qtable td.sel input{width:15px;height:15px;accent-color:var(--blue);cursor:pointer}
+.qtable td.imgcell{width:19%;padding:4px 6px;background:#fff;vertical-align:top}
+.qtable td.imgcell .notein{width:100%;border:0;border-bottom:1px dashed transparent;background:transparent;outline:none;font-size:11.5px;color:var(--muted);padding:1px 0 3px;margin-bottom:4px}
+.qtable td.imgcell .notein:focus{border-bottom-color:var(--blue);color:var(--ink);background:var(--blue-pale)}
+.qtable td.imgcell .cl{display:block;font-size:10.5px;font-weight:700;color:var(--blue-dark);opacity:.75;margin-bottom:3px}
+.qtable td.ops{padding:5px 9px;background:#fff}
+.qtable td.ops .lnk{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);margin-right:12px;cursor:pointer;white-space:nowrap}
+.qtable td.ops .lnk:hover{color:var(--blue-dark);text-decoration:underline}
+.qtable td.ops .lnk.warn{color:var(--orange-dark)}
+
+.imgwrap{display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;min-height:26px}
+.thumb{position:relative;width:54px;height:54px;border:1px solid var(--blue-line);border-radius:4px;overflow:hidden;background:#F5F8FD;flex:0 0 auto}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.thumb .x{
+  position:absolute;top:0;right:0;width:16px;height:16px;line-height:14px;text-align:center;
+  font-size:12px;background:rgba(10,20,40,.66);color:#fff;border:0;padding:0;border-radius:0 0 0 4px;cursor:pointer;
+}
+.thumb .x:hover{background:var(--red)}
+.imgadd{
+  width:54px;height:54px;border:1px dashed var(--blue-mid);border-radius:4px;background:#fff;color:var(--blue);
+  font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0;
+}
+.imgadd:hover{border-color:var(--blue);background:var(--blue-pale)}
+
+/* ---------------- 页脚工具 ---------------- */
+.footrow{display:flex;gap:8px;flex-wrap:wrap;padding:8px 10px;background:var(--blue-pale);border-top:1px solid var(--blue-line)}
+
+/* ---------------- 预算表 ---------------- */
+.bz-wrap{display:flex;gap:12px;align-items:flex-start}
+.bz-rail{flex:0 0 176px;display:flex;flex-direction:column;gap:10px;position:sticky;top:8px}
+.bz-rail .phbox{min-height:200px;height:210px;flex:none}
+.rail-btn{
+  width:100%;padding:10px 6px;border-radius:7px;background:var(--blue);color:#fff;font-size:13.5px;font-weight:700;
+  transition:background .15s;
+}
+.rail-btn:hover{background:var(--blue-dark)}
+.rail-note{flex:1;min-height:150px;background:var(--blue);border-radius:7px;padding:9px 10px;display:flex;flex-direction:column;gap:6px}
+.rail-note-t{color:#fff;font-size:11.5px;font-weight:700;line-height:1.5;letter-spacing:.3px}
+.rail-note textarea{flex:1;min-height:96px;width:100%;background:transparent;border:0;outline:none;resize:none;color:#fff;font-size:12px;line-height:1.6}
+.rail-note textarea::placeholder{color:rgba(255,255,255,.55)}
+.bz-main{flex:1;min-width:0}
+.btable{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;border:1.5px solid var(--blue)}
+.btable th,.btable td{border:1px solid var(--blue-line);padding:6px 8px;vertical-align:middle}
+.btable thead th{background:var(--blue);color:#fff;padding:4px 9px;text-align:left;height:46px;font-weight:700}
+.btable thead th .cl{display:block;font-size:11px;font-weight:600;opacity:.8;letter-spacing:.5px}
+.btable thead th input{width:100%;border:0;background:transparent;color:#fff;font-size:13.5px;font-weight:700;outline:none;padding:1px 0}
+.btable thead th input::placeholder{color:rgba(255,255,255,.5);font-weight:600}
+.btable td.k{background:var(--blue-pale);font-weight:800;font-size:13px;color:var(--blue-deep);white-space:nowrap;letter-spacing:.3px}
+.btable td.k.big{font-size:19px;letter-spacing:1px}
+.btable td.eq{color:var(--muted);font-size:12px;text-align:left;padding-left:11px;white-space:nowrap;background:#FBFCFE}
+.btable td input{width:100%;border:1px solid transparent;background:transparent;outline:none;padding:4px 3px;border-radius:4px;font-size:13.5px}
+.btable td input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(68,114,196,.12)}
+.btable td input.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--blue-dark)}
+.btable td .hint{display:block;font-size:10px;line-height:1.35;color:var(--blue-mid);margin-top:2px}
+.btable td.calc{text-align:right;background:#FBFCFE;font-size:15px;font-weight:800;color:var(--blue-dark);font-variant-numeric:tabular-nums}
+.btable td.calc .hint{text-align:right}
+.btable td.matcell{padding:5px 8px}
+.matbtn{font-weight:800;font-size:13px;color:var(--blue-deep);border-bottom:1.5px solid var(--blue-mid);padding:0 1px}
+.matbtn:hover{color:var(--orange-dark);border-bottom-color:var(--orange)}
+.chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.chip{
+  display:inline-flex;align-items:center;gap:3px;background:var(--blue-light);border:1px solid var(--blue-mid);
+  border-radius:9px;padding:1px 5px;font-size:10.5px;color:var(--blue-deep);line-height:1.6;white-space:nowrap;font-weight:700;
+}
+.chip .cx{border:0;background:none;color:var(--blue-dark);font-size:12px;line-height:1;padding:0 0 0 1px;opacity:.7}
+.chip .cx:hover{color:var(--red);opacity:1}
+.btable td.wirecell{text-align:center;padding:5px 6px}
+.btable td.wirecell label{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:700;color:var(--blue-deep);white-space:nowrap;cursor:pointer}
+.btable td.wirecell input[type=checkbox]{width:15px;height:15px;accent-color:var(--blue);cursor:pointer}
+.btable td.wirecell .wprice{width:46px;border:1px solid var(--blue-line);border-radius:4px;padding:2px 4px;font-size:12px;text-align:right;font-weight:700;color:var(--blue-dark)}
+
+.bz-sum{display:grid;grid-template-columns:15% 14% 14% 31% 1fr;border:1.5px solid var(--blue);border-top:0;background:#fff;min-height:84px}
+.bz-sum .sc{background:var(--blue);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:12.5px;font-weight:700;line-height:1.45;border-right:1px solid #fff}
+.bz-sum .sv{display:flex;align-items:center;justify-content:center;background:#fff;border-right:1px solid var(--blue-line);font-size:24px;font-weight:800;color:var(--blue-dark);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.bz-sum .sv.big{font-size:30px;color:var(--orange-dark);justify-content:flex-start;padding-left:12px}
+.bz-sum .svwrap{display:flex;flex-direction:column;justify-content:center;background:#fff;border-right:1px solid var(--blue-line);padding:6px 10px;min-width:0}
+.bz-sum .svwrap small{font-size:10.5px;color:var(--blue-mid);line-height:1.5;margin-top:4px}
+.bz-sum .sn{display:flex;align-items:center;padding:8px 12px;font-size:11px;color:var(--blue-mid);line-height:1.6;border-right:1px solid var(--blue-line)}
+.bz-sum .sa{display:flex;flex-direction:column;gap:8px;align-items:stretch;justify-content:center;padding:12px 14px}
+.bz-tip{padding:7px 4px 0;font-size:11.5px;color:var(--muted);line-height:1.6}
+
+/* ---------------- 材质面板 ---------------- */
+.mask{position:fixed;inset:0;background:rgba(18,28,48,.42);display:none;align-items:flex-start;justify-content:center;z-index:9000;padding:48px 14px;overflow:auto}
+.mask.show{display:flex}
+.mpanel{display:flex;width:min(820px,100%);background:#fff;border:1.5px solid var(--blue);box-shadow:0 24px 64px rgba(16,36,80,.34)}
+.mcats{flex:0 0 140px;border-right:1.5px solid var(--blue);display:flex;flex-direction:column;background:var(--blue)}
+.mcat{
+  padding:14px 8px;background:var(--blue);color:#fff;font-size:14.5px;font-weight:700;text-align:center;
+  border-bottom:1.5px solid #fff;cursor:pointer;transition:background .12s;
+}
+.mcat:hover{background:var(--blue-dark)}
+.mcat.active{background:var(--blue-light);color:var(--blue-deep)}
+.mmain{flex:1;min-width:0;display:flex;flex-direction:column}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;border-bottom:1px solid var(--blue-line);background:#F7FAFF}
+.mtitle{font-size:14px;font-weight:800;color:var(--ink)}
+.mclose{font-size:24px;line-height:1;color:var(--muted);padding:0 5px}
+.mclose:hover{color:var(--red)}
+.mlist{flex:1;max-height:56vh;overflow:auto;padding:7px 0}
+.mrow{display:flex;align-items:center;gap:8px;padding:7px 13px;background:var(--blue-pale);border-bottom:1px solid var(--blue-line);font-size:13px;color:var(--ink)}
+.mrow.selectable{cursor:pointer}
+.mrow.selectable:hover{background:#E2EBFB}
+.mrow.picked{background:#DCE9FF}
+.mrow .mn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.mrow .mp{color:var(--blue-dark);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mrow .mq{width:66px;border:1px solid var(--blue-line);border-radius:4px;padding:3px 5px;font-size:12.5px;text-align:right;background:#fff;outline:none}
+.mrow .mq:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(68,114,196,.14)}
+.mrow .ck2{width:15px;height:15px;accent-color:var(--blue);flex:0 0 15px;cursor:pointer}
+.mfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;border-top:1px solid var(--blue-line);background:#F7FAFF}
+.mtip{font-size:11.5px;color:var(--muted)}
+
+/* ---------------- 报客户预算表 ---------------- */
+.cust-wrap{background:#fff;border:1.5px solid var(--blue);padding:12px}
+.cust-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.ctable{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:12px}
+.ctable th,.ctable td{border:1px solid var(--blue-line);padding:5px 9px}
+.ctable thead th{background:var(--blue);color:#fff;font-size:13px;font-weight:700;text-align:left}
+.ctable thead th .cl{display:block;font-size:10.5px;font-weight:600;opacity:.8}
+.ctable thead th input{width:100%;border:0;background:transparent;color:#fff;font-size:13.5px;font-weight:700;outline:none}
+.ctable thead th input::placeholder{color:rgba(255,255,255,.5)}
+.cpage{display:flex;border:1.5px solid var(--blue-line);margin-bottom:12px}
+.cpage-photo{flex:0 0 168px;border-right:1.5px solid var(--blue-line);padding:8px;display:flex}
+.cpage-photo .phbox{min-height:150px;flex:1}
+.cpage-body{flex:1;min-width:0;overflow:auto}
+.cpage table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cpage th,.cpage td{border:1px solid var(--blue-line);padding:5px 8px;font-size:13px}
+.cpage thead th{background:var(--blue);color:#fff;font-weight:700;text-align:center;font-size:12.5px}
+.cpage td input{width:100%;border:0;background:transparent;outline:none;font-size:13px;padding:3px 2px}
+.cpage td input:focus{background:var(--blue-pale);border-radius:3px}
+.cpage td.num input{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--blue-dark)}
+.cpage td.idx{text-align:center;color:var(--muted);font-weight:700;background:var(--blue-pale)}
+.cpage tbody tr:nth-child(even) td{background:#FAFCFF}
+.csum{width:100%;border-collapse:collapse;table-layout:fixed;border:1.5px solid var(--blue)}
+.csum th{border:1px solid var(--blue-line);background:var(--blue);color:#fff;font-size:12.5px;font-weight:700;padding:7px 6px;text-align:center}
+.csum td{border:1px solid var(--blue-line);padding:6px 8px;text-align:center;font-size:15px;font-weight:800;color:var(--blue-dark);font-variant-numeric:tabular-nums;background:#FBFCFE}
+.csum td input{width:100%;border:1px solid var(--blue-line);border-radius:4px;padding:3px 6px;text-align:right;font-size:14px;font-weight:800;color:var(--blue-dark);outline:none}
+.csum td input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(68,114,196,.12)}
+.csum td.pay{color:var(--orange-dark)}
+
+/* ---------------- 订单表 ---------------- */
+.vertabs-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.osheet{background:#fff;border:2px solid #16233C;padding:14px 16px 12px;max-width:1280px;margin:0 auto;color:#000;font-size:13px}
+.os-head{text-align:center;margin-bottom:6px}
+.os-title{font-size:21px;font-weight:700;letter-spacing:5px}
+.os-sub{font-size:11.5px;margin-top:2px;letter-spacing:.5px}
+.oform{width:100%;border-collapse:collapse;margin-bottom:6px}
+.oform td{border:1px solid #16233C;padding:4px 6px;font-size:12.5px;white-space:nowrap}
+.oform td.lb{font-weight:700;width:9%}
+.oform td.ro{font-weight:600}
+.oform input{width:100%;border:0;background:transparent;outline:none;font-size:12.5px;padding:1px 2px}
+.oform input:focus{background:#FFF7E6}
+.otable{width:100%;border-collapse:collapse;table-layout:fixed;color:#000}
+.otable th,.otable td{border:1px solid #16233C;padding:2px 3px;text-align:center;font-size:12px;vertical-align:middle;min-height:24px}
+.otable th{font-weight:700;background:#fff}
+.otable input{width:100%;border:0;background:transparent;text-align:center;font-size:12px;padding:3px 1px;outline:none;color:#000;border-radius:0}
+.otable input:focus{background:#FFF7E6}
+.otable .st{font-weight:700;font-variant-numeric:tabular-nums}
+.otable td.imgcell{padding:2px}
+.otable .thumb{width:40px;height:40px}
+.otable .imgadd{width:34px;height:34px;font-size:11px}
+.otable tfoot th,.otable tfoot td{font-weight:700}
+.orowadd{display:flex;gap:8px;margin:8px 0 10px}
+.onotes{font-size:10.5px;line-height:1.65;margin:8px 0 6px;color:#000}
+.oaddr,.osign{width:100%;border-collapse:collapse;margin-top:6px}
+.oaddr td,.osign td{border:1px solid #16233C;padding:5px 9px;font-size:12px;vertical-align:top}
+.osign input{border:0;border-bottom:1px solid #16233C;width:110px;background:transparent;font-size:12.5px;outline:none;text-align:center}
+
+/* ---------------- 灯箱 / 提示 / 拖拽 ---------------- */
+.lightbox{position:fixed;inset:0;background:rgba(10,16,28,.92);display:none;align-items:center;justify-content:center;z-index:99999;cursor:zoom-out;padding:20px}
+.lightbox.show{display:flex}
+.lightbox img{max-width:94vw;max-height:90vh;object-fit:contain;border-radius:4px;box-shadow:0 12px 60px rgba(0,0,0,.6);background:#fff}
+.lightbox .lbx{position:absolute;top:12px;right:20px;color:#fff;font-size:32px;line-height:1;opacity:.75;font-weight:700}
+.lightbox .lbx:hover{opacity:1}
+#toast{
+  position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(12px);
+  background:rgba(20,34,60,.94);color:#fff;font-size:13px;padding:10px 20px;border-radius:7px;
+  opacity:0;pointer-events:none;transition:.2s;z-index:99998;
+}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+[data-drop]{transition:background .12s,box-shadow .12s}
+[data-drop].drag-over{background:#E3EDFF !important;box-shadow:inset 0 0 0 2px var(--blue) !important}
+
+/* ---------------- 打印 ---------------- */
+@media print{
+  @page{size:A4 landscape;margin:7mm 8mm}
+  html,body{background:#fff !important;color:#000 !important;height:auto !important;overflow:visible !important}
+  body{font-family:"SimSun","宋体",serif;font-size:8pt}
+  .brandbar,.maintabs,.subbar,.vertabs-row,.toolrow,.no-print,.btn,.imgadd,.thumb .x,.footrow,.rec-bar .btn,#previewExit{display:none !important}
+  main{padding:0 !important;display:block !important;overflow:visible !important}
+  .rec{page-break-inside:avoid;border:1px solid #000 !important;margin:0 0 3mm 0 !important;border-radius:0 !important}
+  .rec-photo{border-right:1px solid #000 !important;flex-basis:150px !important}
+  .qtable th,.qtable td{border:1px solid #000 !important}
+  .qtable thead th{background:#fff !important;color:#000 !important;height:auto !important}
+  .qtable thead th input{color:#000 !important}
+  .qtable thead th .cl{opacity:1;color:#000}
+  .qtable td.price input{color:#000 !important}
+  .qtable td.sel{background:#fff !important}
+  .qtable td.imgcell{background:#fff !important}
+  .btable{border:1px solid #000 !important}
+  .btable th,.btable td{border:1px solid #000 !important;background:#fff !important;color:#000 !important;font-size:7pt !important;padding:1px 3px !important}
+  .btable td.k,.btable td.calc{background:#fff !important;color:#000 !important}
+  .btable td.k.big{font-size:10pt !important}
+  .btable td input{color:#000 !important;font-size:7pt !important}
+  .btable .hint{color:#000 !important;opacity:.6}
+  .btable td.calc{font-size:8pt !important}
+  .btable td .matbtn{color:#000 !important;border-bottom:0}
+  .chip{background:#fff !important;border:1px solid #000 !important;color:#000 !important}
+  .bz-sum{border:1px solid #000 !important;min-height:0 !important}
+  .bz-sum .sc{background:#fff !important;color:#000 !important;border-right:1px solid #000 !important;font-size:7.5pt !important}
+  .bz-sum .sv{font-size:12pt !important;color:#000 !important;border-right:1px solid #000 !important}
+  .bz-sum .sn{display:none !important}
+  .bz-sum .sa{display:none !important}
+  .bz-rail .phbox{min-height:0;height:30mm}
+  .rail-note{background:#fff !important;border:1px solid #000}
+  .rail-note-t,.rail-note textarea{color:#000 !important}
+  .rail-btn{display:none}
+  .osheet{border:1.5px solid #000 !important;max-width:100% !important;width:100% !important;padding:2mm 3mm !important;font-size:7.5pt !important}
+  .otable th,.otable td{border:1px solid #000 !important;font-size:6.5pt !important;padding:1px !important}
+  .otable input{font-size:6.5pt !important;color:#000 !important}
+  .oform td{border:1px solid #000 !important;font-size:7pt !important}
+  .onotes{font-size:6.5pt !important}
+  .oaddr td,.osign td{border:1px solid #000 !important;font-size:6.5pt !important}
+  .cpage{border:1px solid #000 !important;page-break-inside:avoid}
+  .cpage th,.cpage td,.ctable th,.ctable td,.csum th,.csum td{border:1px solid #000 !important;background:#fff !important;color:#000 !important;font-size:7pt !important}
+  .os-title{font-size:14pt !important}
+  input,textarea{color:#000 !important;background:transparent !important}
+  input::placeholder,textarea::placeholder{color:transparent !important}
+}
+
+/* 打印预览（屏幕模拟 A4 横向） */
+body.preview{background:#fff !important}
+body.preview .brandbar,body.preview .maintabs,body.preview .subbar,body.preview .vertabs-row,
+body.preview .toolrow,body.preview .no-print,body.preview .rec-bar .btn,body.preview .footrow{display:none !important}
+body.preview main{padding:0;display:block;max-width:1100px;margin:0 auto;background:#fff}
+body.preview .rec{border:1px solid #000;border-radius:0;margin-bottom:8px}
+body.preview .qtable th,body.preview .qtable td{border-color:#000}
+body.preview .qtable thead th{background:#fff;color:#000}
+body.preview .qtable thead th input,body.preview .qtable thead th .cl{color:#000}
+body.preview .btable,body.preview .btable th,body.preview .btable td{border-color:#000}
+body.preview .btable th,body.preview .btable td{background:#fff;color:#000}
+body.preview .btable td input{color:#000}
+body.preview .bz-sum .sc,body.preview .bz-sum .sv{background:#fff;color:#000}
+body.preview .osheet{max-width:100%}
+#previewExit{
+  position:fixed;top:12px;right:14px;z-index:99999;display:none;align-items:center;gap:5px;
+  padding:8px 16px;border-radius:7px;background:var(--red);color:#fff;font-size:13.5px;font-weight:700;
+  box-shadow:0 4px 16px rgba(0,0,0,.3);
+}
+body.preview #previewExit{display:inline-flex}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width:1180px){
+  .bz-rail{flex-basis:150px}
+  .rec-photo{flex-basis:160px}
+}
+@media (max-width:900px){
+  .maintab{font-size:19px;letter-spacing:3px;padding:12px 4px}
+  .subtab{padding:8px 16px;font-size:14px}
+  .bz-wrap{flex-wrap:wrap}
+  .bz-rail{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;position:static}
+  .bz-rail .phbox{width:120px;height:110px;min-height:0;flex:0 0 120px}
+  .rail-btn{flex:1 1 160px;width:auto;align-self:center}
+  .rail-note{flex:1 1 100%;min-height:90px}
+  .bz-main{width:100%;overflow-x:auto}
+  .btable,.bz-sum{min-width:860px}
+  .rec{flex-wrap:wrap}
+  .rec-photo{flex:1 1 100%;border-right:0;border-bottom:1.5px solid var(--blue)}
+  .rec-photo .phbox{min-height:110px}
+  .cpage{flex-wrap:wrap}
+  .cpage-photo{flex:1 1 100%;border-right:0;border-bottom:1.5px solid var(--blue-line)}
+  .cpage-photo .phbox{min-height:110px}
+  .csum{min-width:760px}
+  .scroll{overflow-x:auto}
+}
+
+/* ===== 打印版式修正（后置覆盖） ===== */
+@media print{
+  /* 预算表：左栏横排压缩，主表占满整幅 */
+  .bz-wrap{display:block !important}
+  .bz-rail{position:static !important;width:auto !important;flex:none !important;display:flex !important;gap:3mm !important;align-items:flex-start !important;border:0 !important;padding:0 !important;margin:0 0 2mm 0 !important}
+  .bz-rail .phbox{width:30mm !important;height:30mm !important;min-height:0 !important;flex:0 0 30mm !important;border:1px dashed #000 !important}
+  .bz-rail .phbox .ph-hint{display:none !important}
+  .rail-note{flex:1 !important;min-height:0 !important;border:1px solid #000 !important;padding:1mm 2mm !important;background:#fff !important}
+  .rail-note textarea{height:14mm !important;color:#000 !important;font-size:7pt !important}
+  .rail-btn,.bz-tip,.chip .cx{display:none !important}
+  .bz-main{width:100% !important}
+  .bz-sum{display:flex !important;min-height:0 !important}
+  .bz-sum .sa{display:none !important}
+  .bz-sum .svwrap{min-width:0 !important}
+  .bz-sum .sv.big{font-size:13pt !important}
+  .bz-sum .sn{font-size:6pt !important}
+  .btable td{height:auto !important;padding:0.6mm 1mm !important}
+  /* 报客户预算表 */
+  .cust-wrap{border:0 !important;padding:0 !important}
+  .cust-top{display:none !important}
+  .cpage{display:flex !important;flex-wrap:nowrap !important;border:1px solid #000 !important;margin:0 0 2mm 0 !important;page-break-inside:avoid}
+  .cpage-photo{flex:0 0 32mm !important;padding:0 !important;border-right:1px solid #000 !important}
+  .cpage-photo .phbox{height:32mm !important;min-height:0 !important;border:0 !important;background:#fff !important;color:#000 !important}
+  .cpage-photo .ph-hint{display:none !important}
+  .cpage-body{flex:1 1 auto !important;overflow:visible !important;min-width:0 !important;width:auto !important}
+  .cpage table{width:100% !important;table-layout:fixed !important}
+  .cpage th,.cpage td{padding:0.6mm 1mm !important;height:auto !important}
+  .csum{width:100% !important;table-layout:fixed !important}
+  .csum td input{border:0 !important;background:transparent !important}
+  .csum td input{text-align:center}
+  /* 图片缩略图与记录左侧栏 */
+  .thumb{width:9mm !important;height:9mm !important}
+  .rec-photo{flex:0 0 30mm !important}
+  .rec-photo .phbox{height:30mm !important}
+  .rec-photo .ph-hint{display:none !important}
+  .qtable td.imgcell .imgwrap{display:block}
+}
+
+@media print{
+  /* 报客户预算表：隐藏“删”列与列宽归零 */
+  .cpage colgroup col:last-child{width:0 !important}
+  .cpage thead th:last-child,.cpage tbody td:last-child{display:none !important}
+  /* 预算汇总条：四列固定，按钮列隐藏 */
+  .bz-sum{display:grid !important;grid-template-columns:32mm 40mm 30mm 1fr !important;min-height:0 !important}
+  .bz-sum .sa{display:none !important}
+  /* 报价记录：隐藏操作链接、输入框描边、空图片框 */
+  .qtable .lnk,.rec-bar .lnk{display:none !important}
+  .qtable td.price input{border:0 !important;color:#000 !important;font-weight:700}
+  .qtable td.imgcell .imgwrap{border:0 !important;background:none !important}
+  .qtable td.cell .cl{color:#000 !important;opacity:.7}
+  .rec-bar{background:#fff !important;border-bottom:1px solid #000 !important}
+  .rec-total{color:#000 !important}
+}
+
+@media print{
+  .cpage th.opscol,.cpage td.opscol{display:none !important}
+  .cpage thead th:last-child,.cpage tbody td:last-child{display:table-cell !important}
+}
+
+@media print{
+  .qtable td.price{background:#fff !important}
+  .qtable td.price .cl{color:#000 !important}
+  .qtable td{background:#fff !important}
+  .thumb{border-color:#000 !important}
+}
+
+@media print{
+  .bz-rail{flex-direction:row !important}
+}
+
+@media screen{
+  body.preview main{padding:10px 0 18px !important}
+}
+
+/* 材料来自成本单：规格小字、空态 */
+.mrow .mspec{font-style:normal;font-weight:600;color:var(--muted);font-size:11.5px;margin-left:2px}
+.mcat{padding:12px 6px;font-size:13px}
+.mempty{padding:26px 18px;text-align:center;color:var(--faint);font-size:12.5px;line-height:1.7}
+
+.mhead .msearch{flex:1;min-width:0;max-width:260px;margin-left:auto;margin-right:8px;border:1px solid var(--blue-line);border-radius:6px;padding:4px 9px;font-size:12.5px;outline:none;background:#fff}
+.mhead .msearch:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(68,114,196,.14)}
+
+/* 成本单同步状态 */
+.costinfo{font-size:11.5px;color:var(--faint);font-weight:600;white-space:nowrap;padding:0 3px}
+
+/* 预算表：计算列公式、面积单价格、汇总公式 */
+.apcell{display:flex;align-items:center;gap:4px}
+.apcell input{flex:1;min-width:0}
+.lnkbtn{border:none;background:none;color:var(--blue);font-size:11px;font-weight:700;text-decoration:underline;white-space:nowrap;padding:0 1px}
+.lnkbtn:hover{color:var(--blue-deep)}
+.btable td.calc{text-align:right;line-height:1.35}
+.btable td.calc .cf{display:block;font-size:10.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btable td.calc .cv{display:block;font-size:15px;font-weight:800;color:var(--blue-deep);font-variant-numeric:tabular-nums}
+.btable td.calc .hint{display:block;font-size:9.5px;color:var(--faint);font-weight:400}
+.svcell{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 8px}
+.svcell .sn{font-size:11px;color:var(--muted);font-weight:600;line-height:1.35}
+.bz-sum .svwrap small{display:block}
+
+/* 预算表底部：公式条 */
+.bz-formula{margin-top:8px;border:1px solid var(--blue-line);border-radius:8px;background:#fff;padding:8px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.85;font-variant-numeric:tabular-nums}
+.bz-formula b{color:var(--blue-deep);font-weight:800;margin-right:2px}
+.bz-formula span{color:var(--ink-2)}
+
+@media print{
+  .bz-formula{border:1px solid #000 !important;border-radius:0 !important;background:#fff !important;color:#000 !important;padding:1mm 2mm !important;font-size:7.2pt !important;line-height:1.5 !important;margin-top:1.5mm !important}
+  .bz-formula b,.bz-formula span{color:#000 !important}
+  .btable td.calc .cf{font-size:6.4pt !important;color:#000 !important}
+  .btable td.calc .cv{font-size:8.5pt !important;color:#000 !important}
+}
+
+.svcell{align-items:center;padding:0}
+
+.btable td .hint.num{display:block;text-align:right;color:var(--blue-deep);font-weight:700}
+
+/* 打印：不出现「倍率」，只留已乘倍率的最终售价与其它最终金额 */
+@media print{
+  .btable td.rate,.btable td.ratev input,.btable td.ratev{
+    color:transparent !important;-webkit-text-fill-color:transparent !important;
+  }
+  .btable td.ratev input::placeholder{color:transparent !important}
+  .bz-sum .svwrap small{display:none !important}
+  .bz-sum .sa{display:none !important}
+}
+
+.bz-formula .pout{display:none}
+@media print{
+  .bz-formula .pfx{display:none !important}
+  .bz-formula .pout{display:inline !important}
+}
+
+/* 面积单元格：输入 20*30 时在下方显示 20*30=600 */
+.btable .calnote{display:block;text-align:right;font-size:11px;line-height:1.35;
+  color:#2E4E96;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:0}
+@media print{ .btable .calnote{font-size:7pt !important;color:#000 !important} }
+
+/* ==================================================================
+   Schedule 主题（照 D:\schedule.html 的设计令牌，用 order.html 真实类名）
+   ================================================================== */
+:root{
+  --bg:#eef2f9;
+  --card:#fff;
+  --line:#e9edf5;
+  --line2:#f1f4fa;
+  --ink:#1a1f36;
+  --ink-2:#4a5368;
+  --muted:#8b93a7;
+  --faint:#b8bfcd;
+  --blue:#4f7cff;
+  --blue-dark:#3b66e6;
+  --blue-deep:#3b5bbf;
+  --blue-tint:#c8d8ff;
+  --blue-line:#dde8ff;
+  --blue-soft:#eef3ff;
+  --blue-pale:#f8fafd;
+  --green:#0a8f66;
+  --orange:#ff7a2f;
+  --red:#e8455a;
+  --red-soft:#fff1f4;
+  --radius:12px;
+  --shadow:0 2px 10px rgba(26,31,54,.06);
+}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:12.5px;line-height:1.35;color:var(--ink);
+  background:radial-gradient(900px 500px at 4% -6%,#e4ecff 0%,transparent 55%),
+             radial-gradient(800px 400px at 98% -2%,#ffe8f1 0%,transparent 52%),
+             var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+body *::-webkit-scrollbar{width:10px;height:10px}
+body *::-webkit-scrollbar-track{background:var(--line2);border-radius:5px}
+body *::-webkit-scrollbar-thumb{background:var(--faint);border-radius:5px;border:2px solid var(--line2);background-clip:padding-box}
+body *::-webkit-scrollbar-thumb:hover{background:var(--muted);background-clip:padding-box}
+
+/* 顶栏 */
+body .brandbar{background:rgba(255,255,255,.86);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);box-shadow:none;padding:8px 14px;gap:10px}
+body .brand{gap:8px;font-size:13px;color:var(--ink)}
+body .brand .logo{width:26px;height:26px;border-radius:9px;background:linear-gradient(140deg,#5b86ff,#3b66e6);font-size:14px;box-shadow:0 3px 8px rgba(79,124,255,.28)}
+body .brand .tagline{font-size:10.5px;color:var(--faint);font-weight:600;letter-spacing:.02em}
+body .sync{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#f0fdf8;color:var(--green);border:1px solid #c9eddc}
+body .sync.err{background:#fff5f6;color:var(--red);border-color:#ffd7db}
+
+/* 一级导航：分段胶囊 */
+body .maintabs{display:flex;gap:3px;padding:3px;background:#fff;border:0;border-radius:10px;box-shadow:0 2px 10px rgba(26,31,54,.06);margin:0 auto;width:auto}
+body .maintab{height:30px;padding:0 22px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.02em;transition:.15s}
+body .maintab:first-child{border:0}
+body .maintab:hover{background:#f5f8ff;color:var(--blue)}
+body .maintab.active,
+body .maintab.active:hover{background:linear-gradient(140deg,#5b86ff,#3b66e6);color:#fff;box-shadow:0 3px 8px rgba(79,124,255,.28)}
+
+/* 二级导航 */
+body .subbar{background:transparent;border:0;box-shadow:none;padding:10px 2px 0;gap:6px}
+body .subtab{height:28px;padding:0 14px;border:1.5px solid var(--line);border-radius:7px;background:#fff;color:var(--muted);font-size:12px;font-weight:700;box-shadow:0 2px 10px rgba(26,31,54,.04);transition:.15s}
+body .subtab:hover{background:#f2f5ff;border-color:#cfdaff;color:var(--blue)}
+body .subtab.active,
+body .subtab.active:hover{background:linear-gradient(140deg,#5b86ff,#3b66e6);border-color:transparent;color:#fff;box-shadow:0 3px 8px rgba(79,124,255,.28)}
+
+/* 卡片 */
+body .card{border:0;border-radius:12px;box-shadow:0 2px 10px rgba(26,31,54,.06);margin-bottom:10px;background:#fff}
+body .card-body{padding:10px 12px}
+body .toolrow{gap:8px;margin-bottom:8px}
+
+/* 按钮 */
+body .btn{height:28px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink-2);font-size:12px;font-weight:700;gap:5px;box-shadow:none;transition:.15s}
+body .btn:hover{background:#f2f5ff;border-color:#cfdaff;color:var(--blue)}
+body .btn.primary{background:linear-gradient(140deg,#5b86ff,#3b66e6);border-color:transparent;color:#fff;box-shadow:0 3px 8px rgba(79,124,255,.26)}
+body .btn.primary:hover{background:linear-gradient(140deg,#5b86ff,#3b66e6);color:#fff;filter:brightness(1.05)}
+body .btn.orange{background:linear-gradient(140deg,#ff9d5c,#ff7a2f);border-color:transparent;color:#fff;box-shadow:0 3px 8px rgba(255,122,47,.26)}
+body .btn.orange:hover{background:linear-gradient(140deg,#ff9d5c,#ff7a2f);color:#fff;filter:brightness(1.05)}
+body .btn.red{background:linear-gradient(140deg,#ff9a9e,#e8455a);border-color:transparent;color:#fff}
+body .btn.red:hover{background:linear-gradient(140deg,#ff9a9e,#e8455a);color:#fff;filter:brightness(1.05)}
+body .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+body .btn.ghost:hover{background:#f2f5ff;border-color:#cfdaff;color:var(--blue)}
+body .btn.sm{height:26px;font-size:11.5px;border-radius:7px;padding:0 10px}
+body .btn.tiny{height:22px;font-size:11px;border-radius:6px;padding:0 8px}
+
+/* 输入 */
+body .input,body .select,body .textarea{border:1.5px solid var(--line);border-radius:7px;font-size:12px;color:var(--ink);background:#fff}
+body .input,body .select{height:30px;padding:0 10px}
+body .textarea{padding:7px 10px}
+body .input:focus,body .select:focus,body .textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,124,255,.1);outline:none}
+body .search input{border-radius:9px;padding-left:11px}
+
+/* 标签 */
+body .tag{font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);border:1px solid var(--blue-tint)}
+body .tag.green{background:#e8f9f1;color:var(--green);border-color:#c9eddc}
+body .tag.orange{background:#fff4ec;color:#d97706;border-color:#ffd9bf}
+body .tag.red{background:var(--red-soft);color:var(--red);border-color:#ffd7db}
+
+/* 普通表格（报价库/报客户）走 schedule 表头；单据表格保持原样 */
+body .grid th,body .grid td{border-color:var(--line)}
+body .grid thead th{background:#f6f8fd;color:var(--ink-2);font-weight:800;font-size:10.5px;letter-spacing:.04em;border-color:var(--line)}
+body .grid tbody tr:nth-child(even){background:#fbfcfe}
+body .grid tbody tr:hover{background:#f8fafd}
+
+/* 版本切换 */
+body .vtabs{gap:6px}
+body .vtab,body .otab{height:26px;padding:0 12px;border:1.5px solid var(--line);border-radius:7px;background:#fff;color:var(--ink-2);font-size:11.5px;font-weight:700;transition:.15s}
+body .vtab:hover,body .otab:hover{background:#f2f5ff;border-color:#cfdaff;color:var(--blue)}
+body .vtab.active,body .otab.active,
+body .vtab.active:hover,body .otab.active:hover{background:linear-gradient(140deg,#5b86ff,#3b66e6);border-color:transparent;color:#fff;box-shadow:0 3px 8px rgba(79,124,255,.26)}
+
+/* 报价记录卡片 */
+body .rec{border:1.5px solid var(--line2);border-radius:12px;box-shadow:0 2px 10px rgba(26,31,54,.06);overflow:hidden;transition:.15s}
+body .rec:hover{border-color:var(--blue-line);box-shadow:0 4px 14px rgba(26,31,54,.08)}
+body .rec-photo{background:var(--blue-pale)}
+body .rec-bar{background:#fff;border-bottom:1px solid var(--line2);padding:8px 12px}
+body .rec-total b{color:var(--blue);font-size:14px;font-variant-numeric:tabular-nums}
+body .phbox{border:1.5px dashed var(--blue-tint);border-radius:10px;background:#f8faff;color:var(--muted)}
+
+/* 预算页左栏 */
+body .rail-btn{height:34px;border:0;border-radius:9px;background:linear-gradient(140deg,#5b86ff,#3b66e6);color:#fff;font-size:12px;font-weight:700;box-shadow:0 3px 8px rgba(79,124,255,.26)}
+body .rail-btn:hover{background:linear-gradient(140deg,#5b86ff,#3b66e6);filter:brightness(1.05)}
+body .rail-note{border-radius:10px;background:#fff;border:1.5px solid var(--line);box-shadow:0 2px 10px rgba(26,31,54,.06)}
+body .rail-note-t{color:var(--muted);font-size:10.5px;font-weight:800;letter-spacing:.04em}
+body .rail-note textarea{color:var(--ink);font-size:12px}
+
+/* 预算页顶部按钮组 */
+body .bz-tab,body .bz-tabs button{border-radius:7px}
+body .bz-tab.active,body .bz-tabs button.active{background:linear-gradient(140deg,#ff9d5c,#ff7a2f);border-color:transparent;color:#fff;box-shadow:0 3px 8px rgba(255,122,47,.26)}
+
+/* 汇总条 */
+body .bz-sum{border-radius:10px;overflow:hidden}
+body .bz-sum .sv{font-variant-numeric:tabular-nums}
+
+/* 表内删除按钮改为淡红，避免抢视觉 */
+body .grid .btn.red,body .ctable .btn.red,body .qtable .btn.red{background:#fff;border-color:#ffd7db;color:#e8455a;box-shadow:none}
+body .grid .btn.red:hover,body .ctable .btn.red:hover,body .qtable .btn.red:hover{background:#fff1f4;border-color:#ffb3bd;color:#e8455a}
+
+/* 加价行：人工直接输入（像铁艺），材料与金额合并列 */
+body .btable td.lc{padding:0 6px}
+body .btable td.lc input{text-align:center;font-weight:800;color:var(--ink)}
+body .btable td.matcell[colspan]{padding-left:10px}
+body .btable .matbtn{text-decoration:none !important;border:0 !important;background:none !important;padding:0}
+body .btable .matbtn:hover{color:var(--blue);text-decoration:none !important}
+
+/* 左栏备注：自由备注 + 保质期 + 延长售后 */
+body .rail-note .ln-row{display:flex;align-items:center;gap:6px;margin-top:6px}
+body .rail-note .ln-k{flex:0 0 56px;font-size:11.5px;color:var(--ink-2);font-weight:700;white-space:nowrap}
+body .rail-note .ln-v{flex:1;min-width:0;height:26px;border:1.5px solid var(--line);border-radius:7px;padding:0 7px;font-size:11.5px;background:#fff;color:var(--ink)}
+body .rail-note .ln-v:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,124,255,.1)}
+
+@media print{
+  .rail-note .ln-row{margin-top:1mm}
+  .rail-note .ln-k{font-size:7pt;flex-basis:16mm}
+  .rail-note .ln-v{border:0 !important;border-bottom:1px solid #000 !important;height:auto !important;font-size:7.5pt !important;border-radius:0 !important}
+}
+
+/* ===== 预览模式（由打印样式镜像生成，勿手改） ===== */
+@media screen{
+
+  body.preview html,body.preview body{background:#fff !important;color:#000 !important;height:auto !important;overflow:visible !important}
+  body.preview body{font-family:"SimSun","宋体",serif;font-size:8pt}
+  body.preview .brandbar,body.preview .maintabs,body.preview .subbar,body.preview .vertabs-row,body.preview .toolrow,body.preview .no-print,body.preview .btn,body.preview .imgadd,body.preview .thumb .x,body.preview .footrow,body.preview .rec-bar .btn,body.preview #previewExit{display:none !important}
+  body.preview main{padding:0 !important;display:block !important;overflow:visible !important}
+  body.preview .rec{page-break-inside:avoid;border:1px solid #000 !important;margin:0 0 3mm 0 !important;border-radius:0 !important}
+  body.preview .rec-photo{border-right:1px solid #000 !important;flex-basis:150px !important}
+  body.preview .qtable th,body.preview .qtable td{border:1px solid #000 !important}
+  body.preview .qtable thead th{background:#fff !important;color:#000 !important;height:auto !important}
+  body.preview .qtable thead th input{color:#000 !important}
+  body.preview .qtable thead th .cl{opacity:1;color:#000}
+  body.preview .qtable td.price input{color:#000 !important}
+  body.preview .qtable td.sel{background:#fff !important}
+  body.preview .qtable td.imgcell{background:#fff !important}
+  body.preview .btable{border:1px solid #000 !important}
+  body.preview .btable th,body.preview .btable td{border:1px solid #000 !important;background:#fff !important;color:#000 !important;font-size:7pt !important;padding:1px 3px !important}
+  body.preview .btable td.k,body.preview .btable td.calc{background:#fff !important;color:#000 !important}
+  body.preview .btable td.k.big{font-size:10pt !important}
+  body.preview .btable td input{color:#000 !important;font-size:7pt !important}
+  body.preview .btable .hint{color:#000 !important;opacity:.6}
+  body.preview .btable td.calc{font-size:8pt !important}
+  body.preview .btable td .matbtn{color:#000 !important;border-bottom:0}
+  body.preview .chip{background:#fff !important;border:1px solid #000 !important;color:#000 !important}
+  body.preview .bz-sum{border:1px solid #000 !important;min-height:0 !important}
+  body.preview .bz-sum .sc{background:#fff !important;color:#000 !important;border-right:1px solid #000 !important;font-size:7.5pt !important}
+  body.preview .bz-sum .sv{font-size:12pt !important;color:#000 !important;border-right:1px solid #000 !important}
+  body.preview .bz-sum .sn{display:none !important}
+  body.preview .bz-sum .sa{display:none !important}
+  body.preview .bz-rail .phbox{min-height:0;height:30mm}
+  body.preview .rail-note{background:#fff !important;border:1px solid #000}
+  body.preview .rail-note-t,body.preview .rail-note textarea{color:#000 !important}
+  body.preview .rail-btn{display:none}
+  body.preview .osheet{border:1.5px solid #000 !important;max-width:100% !important;width:100% !important;padding:2mm 3mm !important;font-size:7.5pt !important}
+  body.preview .otable th,body.preview .otable td{border:1px solid #000 !important;font-size:6.5pt !important;padding:1px !important}
+  body.preview .otable input{font-size:6.5pt !important;color:#000 !important}
+  body.preview .oform td{border:1px solid #000 !important;font-size:7pt !important}
+  body.preview .onotes{font-size:6.5pt !important}
+  body.preview .oaddr td,body.preview .osign td{border:1px solid #000 !important;font-size:6.5pt !important}
+  body.preview .cpage{border:1px solid #000 !important;page-break-inside:avoid}
+  body.preview .cpage th,body.preview .cpage td,body.preview .ctable th,body.preview .ctable td,body.preview .csum th,body.preview .csum td{border:1px solid #000 !important;background:#fff !important;color:#000 !important;font-size:7pt !important}
+  body.preview .os-title{font-size:14pt !important}
+  body.preview input,body.preview textarea{color:#000 !important;background:transparent !important}
+  body.preview input::placeholder,body.preview textarea::placeholder{color:transparent !important}
+
+
+  /* 预算表：左栏横排压缩，主表占满整幅 */
+  body.preview .bz-wrap{display:block !important}
+  body.preview .bz-rail{position:static !important;width:auto !important;flex:none !important;display:flex !important;gap:3mm !important;align-items:flex-start !important;border:0 !important;padding:0 !important;margin:0 0 2mm 0 !important}
+  body.preview .bz-rail .phbox{width:30mm !important;height:30mm !important;min-height:0 !important;flex:0 0 30mm !important;border:1px dashed #000 !important}
+  body.preview .bz-rail .phbox .ph-hint{display:none !important}
+  body.preview .rail-note{flex:1 !important;min-height:0 !important;border:1px solid #000 !important;padding:1mm 2mm !important;background:#fff !important}
+  body.preview .rail-note textarea{height:14mm !important;color:#000 !important;font-size:7pt !important}
+  body.preview .rail-btn,body.preview .bz-tip,body.preview .chip .cx{display:none !important}
+  body.preview .bz-main{width:100% !important}
+  body.preview .bz-sum{display:flex !important;min-height:0 !important}
+  body.preview .bz-sum .sa{display:none !important}
+  body.preview .bz-sum .svwrap{min-width:0 !important}
+  body.preview .bz-sum .sv.big{font-size:13pt !important}
+  body.preview .bz-sum .sn{font-size:6pt !important}
+  body.preview .btable td{height:auto !important;padding:0.6mm 1mm !important}
+  /* 报客户预算表 */
+  body.preview .cust-wrap{border:0 !important;padding:0 !important}
+  body.preview .cust-top{display:none !important}
+  body.preview .cpage{display:flex !important;flex-wrap:nowrap !important;border:1px solid #000 !important;margin:0 0 2mm 0 !important;page-break-inside:avoid}
+  body.preview .cpage-photo{flex:0 0 32mm !important;padding:0 !important;border-right:1px solid #000 !important}
+  body.preview .cpage-photo .phbox{height:32mm !important;min-height:0 !important;border:0 !important;background:#fff !important;color:#000 !important}
+  body.preview .cpage-photo .ph-hint{display:none !important}
+  body.preview .cpage-body{flex:1 1 auto !important;overflow:visible !important;min-width:0 !important;width:auto !important}
+  body.preview .cpage table{width:100% !important;table-layout:fixed !important}
+  body.preview .cpage th,body.preview .cpage td{padding:0.6mm 1mm !important;height:auto !important}
+  body.preview .csum{width:100% !important;table-layout:fixed !important}
+  body.preview .csum td input{border:0 !important;background:transparent !important}
+  body.preview .csum td input{text-align:center}
+  /* 图片缩略图与记录左侧栏 */
+  body.preview .thumb{width:9mm !important;height:9mm !important}
+  body.preview .rec-photo{flex:0 0 30mm !important}
+  body.preview .rec-photo .phbox{height:30mm !important}
+  body.preview .rec-photo .ph-hint{display:none !important}
+  body.preview .qtable td.imgcell .imgwrap{display:block}
+
+
+  /* 报客户预算表：隐藏“删”列与列宽归零 */
+  body.preview .cpage colgroup col:last-child{width:0 !important}
+  body.preview .cpage thead th:last-child,body.preview .cpage tbody td:last-child{display:none !important}
+  /* 预算汇总条：四列固定，按钮列隐藏 */
+  body.preview .bz-sum{display:grid !important;grid-template-columns:32mm 40mm 30mm 1fr !important;min-height:0 !important}
+  body.preview .bz-sum .sa{display:none !important}
+  /* 报价记录：隐藏操作链接、输入框描边、空图片框 */
+  body.preview .qtable .lnk,body.preview .rec-bar .lnk{display:none !important}
+  body.preview .qtable td.price input{border:0 !important;color:#000 !important;font-weight:700}
+  body.preview .qtable td.imgcell .imgwrap{border:0 !important;background:none !important}
+  body.preview .qtable td.cell .cl{color:#000 !important;opacity:.7}
+  body.preview .rec-bar{background:#fff !important;border-bottom:1px solid #000 !important}
+  body.preview .rec-total{color:#000 !important}
+
+
+  body.preview .cpage th.opscol,body.preview .cpage td.opscol{display:none !important}
+  body.preview .cpage thead th:last-child,body.preview .cpage tbody td:last-child{display:table-cell !important}
+
+
+  body.preview .qtable td.price{background:#fff !important}
+  body.preview .qtable td.price .cl{color:#000 !important}
+  body.preview .qtable td{background:#fff !important}
+  body.preview .thumb{border-color:#000 !important}
+
+
+  body.preview .bz-rail{flex-direction:row !important}
+
+
+  body.preview .bz-formula{border:1px solid #000 !important;border-radius:0 !important;background:#fff !important;color:#000 !important;padding:1mm 2mm !important;font-size:7.2pt !important;line-height:1.5 !important;margin-top:1.5mm !important}
+  body.preview .bz-formula b,body.preview .bz-formula span{color:#000 !important}
+  body.preview .btable td.calc .cf{font-size:6.4pt !important;color:#000 !important}
+  body.preview .btable td.calc .cv{font-size:8.5pt !important;color:#000 !important}
+
+
+  body.preview .btable td.rate,body.preview .btable td.ratev input,body.preview .btable td.ratev{
+    color:transparent !important;-webkit-text-fill-color:transparent !important;
+  }
+  body.preview .btable td.ratev input::placeholder{color:transparent !important}
+  body.preview .bz-sum .svwrap small{display:none !important}
+  body.preview .bz-sum .sa{display:none !important}
+
+
+  body.preview .bz-formula .pfx{display:none !important}
+  body.preview .bz-formula .pout{display:inline !important}
+
+  body.preview .btable .calnote{font-size:7pt !important;color:#000 !important}
+
+  body.preview .rail-note .ln-row{margin-top:1mm}
+  body.preview .rail-note .ln-k{font-size:7pt;flex-basis:16mm}
+  body.preview .rail-note .ln-v{border:0 !important;border-bottom:1px solid #000 !important;height:auto !important;font-size:7.5pt !important;border-radius:0 !important}
+
+}
+
+</style>
+</head>
+<body>
+
+<header class="brandbar">
+  <div class="brand">
+    <span class="logo">半</span>
+    <span>半分纸艺</span>
+    <span class="tagline">报价 · 预算 · 订单</span>
+  </div>
+  <div class="r">
+    <span class="sync" id="syncStatus"><i></i><em id="syncText">连接中…</em></span>
+    <button class="btn tiny ghost" id="btnExport" title="导出全部数据（含图片）为 JSON">导出</button>
+    <button class="btn tiny ghost" id="btnImport" title="从 JSON 文件导入数据">导入</button>
+    <input type="file" id="importFile" accept=".json" hidden>
+  </div>
+</header>
+
+<nav class="maintabs" id="mainTabs">
+  <button class="maintab active" data-view="quote">报价表</button>
+  <button class="maintab" data-view="budget">预算表</button>
+  <button class="maintab" data-view="order">订单表</button>
+</nav>
+
+<main>
+
+<!-- ============================ 报价表 ============================ -->
+<section id="view-quote">
+  <div class="subbar">
+    <button class="subtab active" data-quote="rec">报价记录</button>
+    <button class="subtab" data-quote="lib">报价库</button>
+    <div class="subbar-r">
+      <button class="btn primary" id="btnNewQuote">＋ 新增报价记录</button>
+    </div>
+  </div>
+
+  <div id="paneRec">
+    <div class="toolrow">
+      <label class="chk"><input type="checkbox" id="selAll"> 全选</label>
+      <span class="muted" id="selCount">已选 0 项</span>
+      <div class="grow"></div>
+      <button class="btn orange" id="btnSelToCust">多选合并 · 转报客户预算表</button>
+      <button class="btn ghost" id="btnSelToOrder">转订单表</button>
+    </div>
+    <div id="recList"></div>
+  </div>
+
+  <div id="paneLib" hidden>
+    <div class="card">
+      <div class="card-body">
+        <div class="toolrow">
+          <div class="search"><input class="input" id="libSearch" placeholder="搜索样式名称 / 材质工艺 / 备注"></div>
+          <div class="grow"></div>
+          <button class="btn primary" id="btnAddLib">＋ 新增报价项</button>
+        </div>
+        <div class="scroll">
+          <table class="grid" id="libTable">
+            <colgroup>
+              <col style="width:24%"><col style="width:18%"><col style="width:12%">
+              <col style="width:8%"><col style="width:24%"><col style="width:14%">
+            </colgroup>
+            <thead><tr><th>样式名称</th><th>材质工艺</th><th>报价</th><th>单位</th><th>备注</th><th>操作</th></tr></thead>
+            <tbody id="libBody"></tbody>
+          </table>
+        </div>
+        <div class="muted" style="margin-top:10px;line-height:1.7">
+          报价库说明：报价记录、快速预算表输入「样式名称」时会自动带出材质工艺与报价，避免重复录入；价格可随时编辑，全系统同步生效。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 预算表 ============================ -->
+<section id="view-budget" hidden>
+  <div class="subbar">
+    <button class="subtab active" data-budget="quick">快速报价预算表</button>
+    <button class="subtab" data-budget="cust">报客户预算表</button>
+    <div class="subbar-r">
+      <span id="variantSwitch">
+        <span class="vtabs">
+          <button class="vtab active" data-variant="normal">常规材质</button>
+          <button class="vtab" data-variant="other">其他材质</button>
+        </span>
+      </span>
+      
+      <button class="btn tiny ghost" id="btnMatLib" title="浏览常规材质单价表">材料库</button>
+    </div>
+  </div>
+
+  <div id="paneQuick">
+    <div class="bz-wrap">
+      <aside class="bz-rail">
+        <div class="phbox" id="bzPhoto" data-drop="budget"></div>
+        <button class="rail-btn" id="btnBudgetToCust">转为报客户预算表</button>
+        <div class="rail-note">
+          <div class="rail-note-t">备注</div>
+          <textarea id="bz_note" placeholder="其他补充说明"></textarea>
+          <div class="ln-row"><span class="ln-k">保质期</span><input id="bz_warranty" class="ln-v" placeholder="如 3 个月"></div>
+          <div class="ln-row"><span class="ln-k">延长售后</span><input id="bz_aftersale" class="ln-v" placeholder="如 6 个月"></div>
+        </div>
+      </aside>
+      <div class="bz-main">
+        <div id="bzTableHost"></div>
+        <div class="bz-sum">
+          <div class="sc">成本合计<br>（不含铁艺和运费）</div>
+          <div class="sv" id="bzCost">¥0.00</div>
+          <div class="sc">售价<br>（含铁艺运费）</div>
+          <div class="svwrap">
+            <span class="sv big" id="bzSell">¥0.00</span>
+            <small>自动计算 ＝ 成本（不含铁艺和运费）× 倍率 ＋ 铁艺 ＋ 运费</small>
+          </div>
+          <div class="sa">
+            <button class="btn primary" id="btnSaveQuote">存为报价记录</button>
+            <button class="btn" id="btnNewBudget">创建新预算</button>
+          </div>
+        </div>
+        <div class="bz-formula">
+          <div><b>成本合计</b> ＝ <span id="bzCostFormula">—</span></div>
+          <div class="fline sell"><b>售价</b> ＝ <span id="bzSellFormula">—</span></div>
+        </div>
+        <div class="bz-tip">说明：所有数字输入框均支持公式（如 <b>1.5*0.4</b>、<b>(2+3)*0.8</b>）；在材料成本里勾选的规格可多选并按数量计价。</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="paneCust" hidden>
+    <div class="cust-wrap">
+      <div class="cust-top">
+        <button class="btn ghost tiny" id="btnBackToRec">← 返回报价记录</button>
+        <div class="grow"></div>
+        <button class="btn tiny ghost" id="btnCustAddRow">＋ 增加明细行</button>
+        <button class="btn tiny ghost" id="btnCustPrint">打印预览</button>
+        <button class="btn primary tiny" id="btnCustToOrder">转为订单表</button>
+      </div>
+      <table class="ctable">
+        <colgroup><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup>
+        <thead>
+          <tr>
+            <th><span class="cl">客户姓名</span><input id="cb_customer" placeholder="—"></th>
+            <th><span class="cl">报价日期</span><input id="cb_date" placeholder="—"></th>
+            <th><span class="cl">联系方式</span><input id="cb_phone" placeholder="联系电话"></th>
+            <th><span class="cl">预计送货日期</span><input id="cb_delivery" placeholder="—"></th>
+            <th><span class="cl">送货地址</span><input id="cb_address" placeholder="—"></th>
+          </tr>
+        </thead>
+      </table>
+      <div id="custPages"></div>
+      <table class="csum">
+        <colgroup><col><col><col><col><col><col><col></colgroup>
+        <thead>
+          <tr><th>合计</th><th>运费</th><th>铁艺</th><th>安装</th><th>数量合计</th><th>金额合计</th><th>优惠</th></tr>        </thead>
+        <tbody>
+          <tr>
+            <td id="cb_total">¥0.00</td>
+            <td><input id="cb_freight" value="0"></td>
+            <td><input id="cb_iron" value="0"></td>
+            <td><input id="cb_install" value="0"></td>
+            <td id="cb_qty">0</td>
+            <td id="cb_amount" class="pay">¥0.00</td>
+            <td><input id="cb_discount" value="0"></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="muted" style="margin-top:8px;line-height:1.7">
+        说明：本表单价已按倍率折算为售价；金额合计 ＝ 合计 ＋ 运费 ＋ 铁艺 ＋ 安装 － 优惠。报价记录中多选项可合并生成本表。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 订单表 ============================ -->
+<section id="view-order" hidden>
+  <div class="subbar">
+    <button class="subtab active" data-order="price">订单金额表</button>
+    <button class="subtab" data-order="make">订单制作表</button>
+    <div class="subbar-r">
+      <button class="btn tiny ghost" id="btnOrderPreview">预览</button>
+      <button class="btn tiny ghost" id="btnOrderPrint">打印 / 导出</button>
+      <button class="btn tiny ghost" id="btnNewOrder">新建订单</button>
+      <button class="btn primary tiny" id="btnOrderSave">保存订单</button>
+    </div>
+  </div>
+
+  <div class="vertabs-row">
+    <span class="vtabs">
+      <button class="otab active" data-ver="1">版本一</button>
+      <button class="otab" data-ver="2">版本二</button>
+      <button class="otab" data-ver="3">版本三</button>
+    </span>
+    <span class="muted" id="verHint">订单表分三个版本，自动匹配合适版本；打印统一为 A4 横向</span>
+  </div>
+
+  <div class="osheet" id="orderSheet">
+    <div class="os-head">
+      <div class="os-title">半分纸艺订单表</div>
+      <div class="os-sub">chengdu，bfzy-2026-order，版本：<span id="osVersion">一</span></div>
+    </div>
+    <table class="oform">
+      <tr>
+        <td class="lb">客户名称:</td><td><input id="o_customer" placeholder="客户名称"></td>
+        <td class="lb">送货时间:</td><td><input id="o_delivery" placeholder="送货时间"></td>
+        <td class="lb">收货方式:</td><td class="ro">自提（　）/ 发货（√）</td>
+      </tr>
+      <tr>
+        <td class="lb">联系方式:</td><td><input id="o_phone" placeholder="联系电话"></td>
+        <td class="lb">送货地址:</td><td><input id="o_address" placeholder="送货地址"></td>
+        <td class="lb">订单类型:</td><td class="ro">定制（√）</td>
+      </tr>
+    </table>
+    <div class="scroll"><table class="otable" id="oTable"></table></div>
+    <div class="orowadd no-print">
+      <button class="btn tiny" id="btnOAddRow">＋ 添加一行</button>
+      <button class="btn tiny ghost" id="btnODelRow">－ 删除末行</button>
+      <span class="muted" id="oRowHint"></span>
+    </div>
+    <div class="onotes">
+      注：·此订单表为2026年半分纸艺最新订单表格式，最终解释权归半分纸艺所有。·发货订单须提前告知收货地址，运费由买家支付，发货前拍视频/照片确认数量，买家须支付尾款。<br>
+      ·产品颜色皆为手工调色，手机拍摄会产生色差。请以实物为准。若对颜色有严格的要求，请联系客服购买小样，邮寄到付。·为减小体积，降低运货成本，产品都是压缩发货，拿到产品须自行调整状态。<br>
+      ·花头尺寸以展开后花朵呈现最佳状态直径为准，人工测量误差会有1-5CM。·交货时间以半分纸艺排单表为准，如需急单，请提前告知。
+    </div>
+    <table class="oaddr">
+      <tr>
+        <td style="width:42%">ADD：成都市金牛区金华寺南路115号半分纸艺工作室</td>
+        <td style="width:30%">TELL：18512878785</td>
+        <td>销售：肖</td>
+      </tr>
+    </table>
+    <table class="osign">
+      <tr>
+        <td style="width:33%">定金：<input id="o_deposit" placeholder="金额"></td>
+        <td style="width:33%">尾款：<input id="o_balance" placeholder="金额"></td>
+        <td>签收：</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<datalist id="libList"></datalist>
+
+<!-- 材质面板 -->
+<div class="mask" id="matMask">
+  <div class="mpanel">
+    <div class="mcats" id="matCats"></div>
+    <div class="mmain">
+      <div class="mhead">
+        <span class="mtitle" id="matTitle">常规材质</span>
+        <input class="msearch" id="matSearch" type="search" placeholder="搜索材料名称 / 规格">
+        <button class="mclose" id="matClose" type="button">×</button>
+      </div>
+      <div class="mlist" id="matList"></div>
+      <div class="mfoot">
+        <span class="mtip" id="matTip">材料单价</span>
+        <span style="display:flex;gap:8px">
+          <button class="btn ghost tiny" id="matCancel" type="button">取消</button>
+          <button class="btn primary tiny" id="matOk" type="button">确定</button>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox"><span class="lbx" id="lbClose">×</span><img id="lightboxImg" alt="预览"></div>
+<button id="previewExit" type="button">退出预览</button>
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   半分纸艺 · 报价预算订单系统
+   版式与流程依据《报价表-预算表-订单表.pptx》设计稿
+   ============================================================ */
+
+/* ------------------------------------------------------------------
+   0. 云同步（Supabase）
+   ------------------------------------------------------------------ */
+const SUPABASE_URL = 'https://evwiybzodraxzxrjosrs.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_OWCPSt65AWrsBXtTBhi1Zg_5oX1zeM6';
+const supa = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+const CLOUD_TABLE = 'bfzy_app';
+const CLOUD_KEYS = ['library', 'quotes', 'budget', 'budgetTemplate', 'order', 'cust', 'libVersion'];
+
+function setSync(text, isErr) {
+  const el = document.getElementById('syncStatus');
+  const tx = document.getElementById('syncText');
+  if (!el || !tx) return;
+  tx.textContent = text;
+  el.classList.toggle('err', !!isErr);
+}
+
+function reportError(msg, err) {
+  console.error(msg, err);
+  const detail = err ? (err.message || String(err)) : '';
+  toast('⚠️ ' + msg + (detail ? '：' + detail : ''));
+}
+
+let pushTimer = null, pendingClean = null;
+
+function schedulePush(clean) {
+  pendingClean = clean;
+  if (pushTimer) clearTimeout(pushTimer);
+  pushTimer = setTimeout(doPush, 900);
+}
+
+async function doPush() {
+  pushTimer = null;
+  if (!supa || !pendingClean) return;
+  const clean = pendingClean;
+  pendingClean = null;
+  try {
+    const rows = CLOUD_KEYS.map(k => ({ key: k, data: clean[k] !== undefined ? clean[k] : null }));
+    const { error } = await supa.from(CLOUD_TABLE).upsert(rows, { onConflict: 'key' });
+    if (error) throw error;
+    setSync('已同步');
+  } catch (e) {
+    reportError('云端同步失败（本地已保存）', e);
+    setSync('云端同步失败', true);
+  }
+}
+
+async function pullFromCloud() {
+  if (!supa) { setSync('离线模式（本地数据）', true); return false; }
+  try {
+    setSync('同步中…');
+    const { data, error } = await supa.from(CLOUD_TABLE).select('*');
+    if (error) throw error;
+    if (!data || !data.length) { saveNow(); setSync('已同步'); return false; }
+    const cloud = {};
+    data.forEach(r => { cloud[r.key] = r.data; });
+    const merged = {
+      libVersion: store.libVersion, library: store.library, quotes: store.quotes,
+      budget: store.budget, budgetTemplate: store.budgetTemplate, order: store.order, cust: store.cust
+    };
+    CLOUD_KEYS.forEach(k => { if (cloud[k] !== undefined && cloud[k] !== null) merged[k] = cloud[k]; });
+    const imgStore = getImgStore();
+    store = hydrate(merged, imgStore);
+    saveNow();
+    setSync('已同步');
+    return true;
+  } catch (e) {
+    reportError('云端读取失败（使用本地数据）', e);
+    setSync('云端读取失败（本地数据）', true);
+    return false;
+  }
+}
+
+/* ------------------------------------------------------------------
+   1. 基础工具
+   ------------------------------------------------------------------ */
+const K = 'bfzy_sys_v1';
+const IMG_KEY = 'bfzy_imgs_v1';
+
+const $ = id => document.getElementById(id);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+));
+const num = v => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };
+const today = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+let uidSeq = 1;
+const nid = () => 'id' + (uidSeq++) + '_' + Date.now().toString(36);
+
+/* 公式求值：支持 + - * / ( ) %，兼容全角符号与大小写 x */
+function evalExpr(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : 0;
+  let s = String(v == null ? '' : v)
+    .replace(/[，,\s]/g, '')
+    .replace(/[＋]/g, '+').replace(/[－—–]/g, '-').replace(/[×xX]/g, '*').replace(/[÷]/g, '/')
+    .replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/[％]/g, '%');
+  if (!s) return 0;
+  if (/[^0-9.+\-*/()%]/.test(s)) { const n = parseFloat(s); return isFinite(n) ? n : 0; }
+  let i = 0;
+  const readNum = () => { const st = i; while (i < s.length && /[0-9.]/.test(s[i])) i++; return parseFloat(s.slice(st, i)) || 0; };
+  const parseP = () => {
+    const c = s[i];
+    if (c === '(') { i++; const v = parseE(); if (s[i] === ')') i++; return v; }
+    if (c === '-') { i++; return -parseP(); }
+    if (c === '+') { i++; return parseP(); }
+    let v = readNum();
+    while (s[i] === '%') { i++; v = v / 100; }
+    return v;
+  };
+  const parseT = () => {
+    let v = parseP();
+    for (;;) {
+      if (s[i] === '*') { i++; v = v * parseP(); }
+      else if (s[i] === '/') { i++; const d = parseP(); v = d ? v / d : 0; }
+      else break;
+    }
+    return v;
+  };
+  const parseE = () => {
+    let v = parseT();
+    for (;;) {
+      if (s[i] === '+') { i++; v = v + parseT(); }
+      else if (s[i] === '-') { i++; v = v - parseT(); }
+      else break;
+    }
+    return v;
+  };
+  const r = parseE();
+  return isFinite(r) ? r : 0;
+}
+const ev = v => evalExpr(v);
+const r2 = v => Math.round(ev(v) * 100) / 100;
+
+function fmt(v) {
+  const n = ev(v);
+  return '¥' + (Math.round(n * 100) / 100).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function qf(v) {
+  const n = ev(v);
+  return String(Math.round(n * 10000) / 10000);
+}
+
+function setDeep(obj, path, val) {
+  const p = String(path).split('.');
+  let o = obj;
+  for (let i = 0; i < p.length - 1; i++) {
+    if (!o[p[i]] || typeof o[p[i]] !== 'object') o[p[i]] = {};
+    o = o[p[i]];
+  }
+  o[p[p.length - 1]] = val;
+}
+
+function toast(msg) {
+  const t = $('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => t.classList.remove('on'), 2400);
+}
+
+/* ------------------------------------------------------------------
+   2. 图片存储
+   ------------------------------------------------------------------ */
+function getImgStore() { try { return JSON.parse(localStorage.getItem(IMG_KEY) || '{}'); } catch (e) { return {}; } }
+function setImgStore(m) { try { localStorage.setItem(IMG_KEY, JSON.stringify(m)); } catch (e) { console.warn('图片存储失败', e); } }
+
+function extractImages(s, imgStore) {
+  const clean = JSON.parse(JSON.stringify(s));
+  (clean.quotes || []).forEach(q => {
+    if (Array.isArray(q.imgs) && q.imgs.length) imgStore['rec_' + q.id] = q.imgs.slice();
+    q.imgs = [];
+    (q.items || []).forEach(it => {
+      const key = 'it_' + q.id + '_' + it.id;
+      if (Array.isArray(it.noteImgs) && it.noteImgs.length) imgStore[key + '_n'] = it.noteImgs.slice();
+      if (Array.isArray(it.descImgs) && it.descImgs.length) imgStore[key + '_d'] = it.descImgs.slice();
+      it.noteImgs = []; it.descImgs = [];
+    });
+  });
+  if (clean.budget) {
+    if (Array.isArray(clean.budget.imgs) && clean.budget.imgs.length) imgStore['budget_main'] = clean.budget.imgs.slice();
+    clean.budget.imgs = [];
+  }
+  if (clean.cust) {
+    (clean.cust.pageImgs || []).forEach((arr, i) => {
+      if (Array.isArray(arr) && arr.length) imgStore['cust_p_' + i] = arr.slice();
+      if (Array.isArray(arr)) arr.length = 0;
+    });
+  }
+  if (clean.order) {
+    (clean.order.rows || []).forEach(r => {
+      const key = 'orow_' + r.id;
+      if (Array.isArray(r.img) && r.img.length) imgStore[key] = r.img.slice();
+      r.img = [];
+    });
+    (clean.order.v2 || []).forEach(r => {
+      const key = 'ov2_' + r.id;
+      if (Array.isArray(r.img) && r.img.length) imgStore[key] = r.img.slice();
+      r.img = [];
+    });
+  }
+  return clean;
+}
+
+function restoreImages(s, imgStore) {
+  (s.quotes || []).forEach(q => {
+    if (Array.isArray(imgStore['rec_' + q.id])) q.imgs = imgStore['rec_' + q.id].slice();
+    else if (!Array.isArray(q.imgs)) q.imgs = [];
+    (q.items || []).forEach(it => {
+      const key = 'it_' + q.id + '_' + it.id;
+      if (Array.isArray(imgStore[key + '_n'])) it.noteImgs = imgStore[key + '_n'].slice();
+      if (Array.isArray(imgStore[key + '_d'])) it.descImgs = imgStore[key + '_d'].slice();
+      if (!Array.isArray(it.noteImgs)) it.noteImgs = [];
+      if (!Array.isArray(it.descImgs)) it.descImgs = [];
+    });
+  });
+  if (s.budget) {
+    if (Array.isArray(imgStore['budget_main'])) s.budget.imgs = imgStore['budget_main'].slice();
+    else if (!Array.isArray(s.budget.imgs)) s.budget.imgs = [];
+  }
+  if (s.cust) {
+    if (!Array.isArray(s.cust.pageImgs)) s.cust.pageImgs = [];
+    s.cust.pageImgs.forEach((arr, i) => {
+      if (Array.isArray(imgStore['cust_p_' + i])) s.cust.pageImgs[i] = imgStore['cust_p_' + i].slice();
+      if (!Array.isArray(s.cust.pageImgs[i])) s.cust.pageImgs[i] = [];
+    });
+  }
+  if (s.order) {
+    (s.order.rows || []).forEach(r => {
+      if (!r.id) r.id = nid();
+      if (Array.isArray(imgStore['orow_' + r.id])) r.img = imgStore['orow_' + r.id].slice();
+      if (!Array.isArray(r.img)) r.img = [];
+    });
+    (s.order.v2 || []).forEach(r => {
+      if (!r.id) r.id = nid();
+      if (Array.isArray(imgStore['ov2_' + r.id])) r.img = imgStore['ov2_' + r.id].slice();
+      if (!Array.isArray(r.img)) r.img = [];
+    });
+  }
+}
+
+/* 旧版（blocks 结构）数据迁移，含旧图片键搬迁 */
+function migrateData(s, imgStore) {
+  (s.quotes || []).forEach(q => {
+    if (Array.isArray(q.items)) { q.items.forEach(it => { if (!it.id) it.id = nid(); }); return; }
+    const items = [];
+    (q.blocks || []).forEach(b => {
+      (b.items || []).forEach(it => {
+        const iid = it._iid || nid();
+        const legacy = 'q_' + q.id + '_b_' + b.id + '_i_' + iid;
+        const noteImgs = Array.isArray(imgStore[legacy + '_remark']) ? imgStore[legacy + '_remark'].slice() : (it.remarkImgs || []);
+        const descImgs = Array.isArray(imgStore[legacy + '_desc']) ? imgStore[legacy + '_desc'].slice() : (it.descImgs || []);
+        items.push({
+          id: iid, name: it.name || '', material: it.material || '', price: it.price == null ? '' : it.price,
+          size: it.size || '', data: it.data || '', note: it.remark || '', desc: it.desc || '',
+          noteImgs, descImgs, sel: false, converted: !!b.converted
+        });
+      });
+    });
+    q.items = items;
+  });
+  (s.quotes || []).forEach(q => { delete q.blocks; });
+  if (s.order) {
+    (s.order.rows || []).forEach(r => { if (!r.id) r.id = nid(); });
+    (s.order.v2 || []).forEach(r => { if (!r.id) r.id = nid(); });
+  }
+}
+
+/* ------------------------------------------------------------------
+   3. 数据层
+   ------------------------------------------------------------------ */
+const LIB_VERSION = 'lib_20261005';
+
+const SEED_LIB = [
+  { id: 1, name: '花杆16管', material: '杆/底/叶', price: 8.0, unit: 'm', note: '8元/m' },
+  { id: 2, name: '花杆20管', material: '杆/底/叶', price: 10.0, unit: 'm', note: '10元/m' },
+  { id: 3, name: '花杆25管', material: '杆/底/叶', price: 15.0, unit: 'm', note: '15元/m' },
+  { id: 4, name: '花杆32管', material: '杆/底/叶', price: 20.0, unit: 'm', note: '20元/m' },
+  { id: 5, name: '20cm底座', material: '杆/底/叶', price: 25.0, unit: '个', note: '25元/个' },
+  { id: 6, name: '25cm底座', material: '杆/底/叶', price: 40.0, unit: '个', note: '40元/个' },
+  { id: 7, name: '三孔30cm', material: '杆/底/叶', price: 28.0, unit: '个', note: '28元/个' },
+  { id: 8, name: '25cm单杆', material: '杆/底/叶', price: 15.0, unit: '个', note: '15元/个' },
+  { id: 9, name: '30cm双孔', material: '杆/底/叶', price: 32.0, unit: '个', note: '32元/个' },
+  { id: 10, name: 'EVA单面叶子20cm', material: '杆/底/叶', price: 14.0, unit: '张', note: '14元/张' },
+  { id: 11, name: 'EVA单面叶子30cm', material: '杆/底/叶', price: 16.0, unit: '张', note: '16元/张' },
+  { id: 12, name: 'EVA单面叶子40cm', material: '杆/底/叶', price: 20.0, unit: '张', note: '20元/张' },
+  { id: 13, name: 'EVA单面叶子50cm', material: '杆/底/叶', price: 22.0, unit: '张', note: '22元/张' },
+  { id: 14, name: 'EVA单面叶子60cm', material: '杆/底/叶', price: 28.0, unit: '张', note: '28元/张' },
+  { id: 15, name: 'EVA单面叶子70cm', material: '杆/底/叶', price: 33.0, unit: '张', note: '33元/张' },
+  { id: 16, name: 'EVA单面叶子80cm', material: '杆/底/叶', price: 40.0, unit: '张', note: '40元/张' },
+  { id: 17, name: '和纸双面叶子20cm', material: '杆/底/叶', price: 12.0, unit: '张', note: '12元/张' },
+  { id: 18, name: '和纸双面叶子30cm', material: '杆/底/叶', price: 16.0, unit: '张', note: '16元/张' },
+  { id: 19, name: '和纸双面叶子40cm', material: '杆/底/叶', price: 20.0, unit: '张', note: '20元/张' },
+  { id: 20, name: '和纸双面叶子50cm', material: '杆/底/叶', price: 25.0, unit: '张', note: '25元/张' },
+  { id: 21, name: '和纸双面叶子60cm', material: '杆/底/叶', price: 35.0, unit: '张', note: '35元/张' },
+  { id: 22, name: '长150cm 宽40cm以下 白', material: '大型纸艺/绒', price: 30, unit: '片', note: '28-32元/片' },
+  { id: 23, name: '长150cm 宽40cm以下 彩', material: '大型纸艺/绒', price: 48, unit: '片', note: '45-50元/片' },
+  { id: 24, name: '长150cm 宽40cm—80cm 白', material: '大型纸艺/绒', price: 88, unit: '片', note: '80-95元/片' },
+  { id: 25, name: '长150cm 宽40cm—80cm 彩', material: '大型纸艺/绒', price: 110, unit: '片', note: '100-120元/片' },
+  { id: 26, name: '长度超过1.5m 宽40以下 白色', material: '大型纸艺/绒', price: 35.0, unit: 'm', note: '35元/m' },
+  { id: 27, name: '长度超过1.5m 宽40-80cm 白色', material: '大型纸艺/绒', price: 68, unit: 'm', note: '65-70元/m' },
+  { id: 28, name: '1.5m*0.75', material: '大型纸艺/绒', price: 88, unit: '片', note: '85-90元/片' },
+  { id: 29, name: '1.2m*0.6', material: '大型纸艺/绒', price: 78, unit: '片', note: '75-80元/片' },
+  { id: 30, name: '1m*0.5', material: '大型纸艺/绒', price: 65, unit: '片', note: '60-70元/片' },
+  { id: 31, name: '0.8m*0.4', material: '大型纸艺/绒', price: 50, unit: '片', note: '50-60元/片' },
+  { id: 32, name: '0.6m*0.3', material: '大型纸艺/绒', price: 40.0, unit: '片', note: '40元/片' },
+  { id: 33, name: '玫瑰1m', material: 'EVA花', price: 650.0, unit: '个', note: '650' },
+  { id: 34, name: '玫瑰0.5m', material: 'EVA花', price: 275.0, unit: '个', note: '275' },
+  { id: 35, name: '玫瑰0.3m', material: 'EVA花', price: 93.0, unit: '个', note: '93' },
+  { id: 36, name: '牡丹1m', material: 'EVA花', price: 680.0, unit: '个', note: '680' },
+  { id: 37, name: '牡丹0.8m', material: 'EVA花', price: 530.0, unit: '个', note: '530' },
+  { id: 38, name: '牡丹0.6m', material: 'EVA花', price: 390.0, unit: '个', note: '390' },
+  { id: 39, name: '蝴蝶兰1m', material: 'EVA花', price: 158.0, unit: '个', note: '158' },
+  { id: 40, name: '蝴蝶兰0.8m', material: 'EVA花', price: 120.0, unit: '个', note: '120' },
+  { id: 41, name: '铃兰12cm', material: 'EVA花', price: 22.0, unit: '个', note: '22' },
+  { id: 42, name: '铃兰18cm', material: 'EVA花', price: 30.0, unit: '个', note: '30' },
+  { id: 43, name: '向日葵0.6m', material: '皱纹纸花', price: 245.0, unit: '个', note: '245' },
+  { id: 44, name: '虞美人0.6m', material: '皱纹纸花', price: 95.0, unit: '个', note: '95' },
+  { id: 45, name: '鸢尾0.6m', material: '和纸花', price: 190.0, unit: '个', note: '190' },
+  { id: 46, name: '鸢尾0.8m', material: '和纸花', price: 235.0, unit: '个', note: '235' },
+  { id: 47, name: '小雏菊0.8m', material: '和纸花', price: 265.0, unit: '个', note: '265' },
+  { id: 48, name: '百合0.8m', material: '其他材质', price: 110.0, unit: '个', note: '110' },
+  { id: 49, name: '荷花0.8m', material: '其他材质', price: 295.0, unit: '个', note: '295' },
+  { id: 50, name: '绒蝴蝶0.8m', material: '蝴蝶', price: 115.0, unit: '个', note: '115' }
+];
+
+/* ============ 材料成本库：与「成本单」cost.html 同源 ============ */
+/* 内置材料与成本单 BUILTIN_MATERIALS 完全一致（分类 stage / 名称 name / 规格 spec / 单位 unit / 单价 price） */
+const COST_BUILTIN = [
+  { stage: '剪纸', name: '和纸', spec: '国产', unit: '张', price: 7.5 },
+  { stage: '剪纸', name: '和纸', spec: '进口', unit: '张', price: 9.5 },
+  { stage: '剪纸', name: '和纸', spec: '绿色国产', unit: '张', price: 8.5 },
+  { stage: '剪纸', name: '覆背纸', spec: '1m宽', unit: 'm', price: 1 },
+  { stage: '剪纸', name: '绵纸', spec: '1m宽', unit: 'm', price: 2.5 },
+  { stage: '剪纸', name: '欧根纱', spec: '1.5m宽', unit: 'm', price: 10 },
+  { stage: '剪纸', name: '韩国纱', spec: '1.5m宽', unit: 'm', price: 7 },
+  { stage: '剪纸', name: '钻石纱', spec: '1.5m宽', unit: 'm', price: 5 },
+  { stage: '剪纸', name: '蕾丝布', spec: '1.5m宽', unit: 'm', price: 26 },
+  { stage: '剪纸', name: '珠光褶皱纱', spec: '1.5m宽', unit: 'm', price: 13 },
+  { stage: '剪纸', name: 'EVA', spec: '1mm', unit: '㎡', price: 4 },
+  { stage: '剪纸', name: 'EVA', spec: '2mm', unit: '㎡', price: 5 },
+  { stage: '剪纸', name: 'EVA', spec: '3mm', unit: '㎡', price: 8 },
+  { stage: '剪纸', name: 'EVA', spec: '1mm带背胶', unit: '㎡', price: 12 },
+  { stage: '剪纸', name: '皱纹纸', spec: '140g', unit: '卷', price: 13 },
+  { stage: '剪纸', name: '幻彩纸', spec: '60cm', unit: '卷', price: 35 },
+  { stage: '剪纸', name: '绵纸', spec: '1m', unit: 'm', price: 2 },
+  { stage: '上色', name: '丙烯颜料', spec: '300ml', unit: '瓶', price: 8 },
+  { stage: '上色', name: '丙烯颜料', spec: '2L', unit: '瓶', price: 50 },
+  { stage: '上色', name: '丙烯颜料', spec: '2kg', unit: '桶', price: 45 },
+  { stage: '上色', name: '丙烯颜料', spec: '10kg', unit: '桶', price: 180 },
+  { stage: '上色', name: '丙烯颜料', spec: '珠光300ml', unit: '瓶', price: 16 },
+  { stage: '上色', name: '处理液', spec: '500g', unit: '桶', price: 40 },
+  { stage: '上色', name: '底漆', spec: '1kg', unit: '桶', price: 30 },
+  { stage: '上色', name: '自喷漆', spec: '', unit: '瓶', price: 20 },
+  { stage: '上色', name: '罩面漆', spec: '500g (5²)', unit: '瓶', price: 15 },
+  { stage: '上色', name: '亮光油', spec: '500g (5²)', unit: '瓶', price: 30 },
+  { stage: '粘片', name: '钢丝', spec: '2mm×2m', unit: '根', price: 1.2 },
+  { stage: '粘片', name: '钢丝', spec: '2.5mm×4m', unit: '根', price: 4 },
+  { stage: '粘片', name: '热缩管', spec: '4mm', unit: 'm', price: 0.35 },
+  { stage: '粘片', name: '热缩管', spec: '6mm', unit: 'm', price: 0.5 },
+  { stage: '粘片', name: '铝丝', spec: '2.5mm软态', unit: 'm', price: 0.4 },
+  { stage: '粘片', name: '纸包铁丝', spec: '8# 100cm', unit: '根', price: 1.67 },
+  { stage: '粘片', name: '纸包铁丝', spec: '6# 80cm', unit: '根', price: 0.9 },
+  { stage: '粘片', name: '纸包铁丝', spec: '5# 60cm', unit: '根', price: 0.45 },
+  { stage: '粘片', name: '纸包铁丝', spec: '4# 60cm', unit: '根', price: 0.3 },
+  { stage: '粘片', name: '纸包铁丝', spec: '3# 60cm', unit: '根', price: 0.23 },
+  { stage: '粘片', name: '纸包铁丝', spec: '2# 40cm', unit: '根', price: 0.09 },
+  { stage: '粘片', name: '镀锌铁丝', spec: '14#', unit: 'm', price: 0.3 },
+  { stage: '粘片', name: '镀锌铁丝', spec: '12#', unit: 'm', price: 0.4 },
+  { stage: '粘片', name: '镀锌铁丝', spec: '10#', unit: 'm', price: 0.5 },
+  { stage: '粘片', name: '镀锌铁丝', spec: '4mm', unit: 'm', price: 0.7 },
+  { stage: '粘片', name: '白圈圈铁丝', spec: '3.2mm', unit: 'm', price: 0.5 },
+  { stage: '粘片', name: '白圈圈铁丝', spec: '2.6mm', unit: 'm', price: 0.3 },
+  { stage: '粘片', name: '包胶铁丝', spec: '12# 3m', unit: '根', price: 3.4 },
+  { stage: '粘片', name: '包胶铁丝', spec: '14# 2.2m', unit: '根', price: 1.3 },
+  { stage: '粘片', name: '包胶铁丝', spec: '10# 2m', unit: '根', price: 3.2 },
+  { stage: '粘片', name: '包胶铁丝', spec: '12# 2m', unit: '根', price: 2.2 },
+  { stage: '粘片', name: '包胶铁丝', spec: '14# 1.6m', unit: '根', price: 1.2 },
+  { stage: '粘片', name: '包胶铁丝', spec: '16# 1.6m', unit: '根', price: 0.65 },
+  { stage: '粘片', name: '包胶铁丝', spec: '18# 80cm', unit: '根', price: 0.14 },
+  { stage: '粘片', name: '白乳胶', spec: '25kg', unit: '桶', price: 180 },
+  { stage: '粘片', name: '电焊胶', spec: '50g', unit: '瓶', price: 1 },
+  { stage: '组装', name: '纸胶带', spec: '2.4宽', unit: '卷', price: 2.4 },
+  { stage: '组装', name: '铝塑管', spec: '16管', unit: 'm', price: 2 },
+  { stage: '组装', name: '铝塑管', spec: '20管', unit: 'm', price: 3.5 },
+  { stage: '组装', name: '铝塑管', spec: '25管', unit: 'm', price: 5 },
+  { stage: '组装', name: '铝塑管', spec: '32管', unit: 'm', price: 7.5 },
+  { stage: '组装', name: '铝管', spec: '0402', unit: 'm', price: 2.96 },
+  { stage: '组装', name: '铝管', spec: '0604', unit: 'm', price: 3.84 },
+  { stage: '组装', name: '铝管', spec: '0806', unit: 'm', price: 4.32 },
+  { stage: '组装', name: '铝管', spec: '1008', unit: 'm', price: 5.04 },
+  { stage: '组装', name: '铝管', spec: '1210', unit: 'm', price: 5.76 },
+  { stage: '组装', name: '电工胶布', spec: '20m/卷', unit: '卷', price: 1.2 },
+  { stage: '组装', name: '胶棒', spec: '7×300', unit: '根', price: 0.25 },
+  { stage: '组装', name: '胶棒', spec: '11×300', unit: '根', price: 0.5 },
+  { stage: '花心', name: '树脂黏土', spec: '200g', unit: '袋', price: 10 },
+  { stage: '花心', name: '黏土', spec: '', unit: '袋', price: 5 },
+  { stage: '花心', name: '泡沫球', spec: '6cm', unit: '个', price: 0.2 },
+  { stage: '花心', name: '泡沫球', spec: '7cm', unit: '个', price: 0.32 },
+  { stage: '花心', name: '泡沫球', spec: '8cm', unit: '个', price: 0.54 },
+  { stage: '花心', name: '泡沫球', spec: '9cm', unit: '个', price: 0.65 },
+  { stage: '花心', name: '泡沫球', spec: '10cm', unit: '个', price: 0.8 },
+  { stage: '花心', name: '泡沫球', spec: '12cm', unit: '个', price: 1.6 },
+  { stage: '花心', name: '泡沫球', spec: '15cm', unit: '个', price: 3.22 },
+  { stage: '花心', name: '泡沫球', spec: '18cm', unit: '个', price: 6 },
+  { stage: '花心', name: '泡沫球', spec: '20cm', unit: '个', price: 8.2 },
+  { stage: '花心', name: '泡沫球', spec: '25cm', unit: '个', price: 10 },
+  { stage: '花心', name: '泡沫球', spec: '30cm', unit: '个', price: 14 },
+  { stage: '花心', name: '泡沫球', spec: '35cm', unit: '个', price: 25 },
+  { stage: '花心', name: '泡沫球', spec: '50cm', unit: '个', price: 60 },
+  { stage: '花心', name: '泡沫球', spec: '60cm', unit: '个', price: 135 },
+  { stage: '花心', name: '泡沫球', spec: '80cm', unit: '个', price: 156 },
+  { stage: '灯', name: '灯线', spec: '0.3方', unit: 'm', price: 1.5 },
+  { stage: '灯', name: '灯珠', spec: '4000K', unit: '个', price: 1.5 },
+  { stage: '珍珠', name: '珍珠', spec: '1cm', unit: '颗', price: 0.03 },
+  { stage: '珍珠', name: '珍珠', spec: '1.2cm', unit: '颗', price: 0.05 },
+  { stage: '珍珠', name: '珍珠', spec: '1.4cm', unit: '颗', price: 0.08 },
+  { stage: '珍珠', name: '珍珠', spec: '1.6cm', unit: '颗', price: 0.12 },
+  { stage: '珍珠', name: '珍珠', spec: '1.8cm', unit: '颗', price: 0.18 },
+  { stage: '珍珠', name: '珍珠', spec: '2cm', unit: '颗', price: 0.24 },
+  { stage: '珍珠', name: '珍珠', spec: '2.5cm', unit: '颗', price: 0.5 },
+  { stage: '珍珠', name: '珍珠', spec: '3cm', unit: '颗', price: 1 },
+  { stage: '珍珠', name: '珍珠', spec: '4cm', unit: '颗', price: 3.2 },
+  { stage: '电线', name: '电线', spec: '0.5方', unit: 'm', price: 0.35 },
+  { stage: '打包', name: '塑料袋', spec: '', unit: '个', price: 0 },
+  { stage: '打包', name: '保鲜膜', spec: '', unit: '卷', price: 0 },
+  { stage: '打包', name: '纸箱', spec: '', unit: '个', price: 10 },
+  { stage: '打包', name: '底座', spec: '', unit: '个', price: 20 },
+];
+
+/* 成本单分类的展示顺序 */
+const COST_STAGE_ORDER = ['剪纸', '上色', '粘片', '组装', '花心', '灯', '珍珠', '电线', '打包'];
+
+function costState() {
+  if (!store.cost || typeof store.cost !== 'object') {
+    store.cost = { custom: [], overrides: {}, removed: [], stages: [], syncedAt: 0 };
+  }
+  const c = store.cost;
+  if (!Array.isArray(c.custom)) c.custom = [];
+  if (!c.overrides || typeof c.overrides !== 'object') c.overrides = {};
+  if (!Array.isArray(c.removed)) c.removed = [];
+  if (!Array.isArray(c.stages)) c.stages = [];
+  return c;
+}
+
+/* 内置（含改名/改价/删除）+ 成本单里自定义的材料 */
+function costCatalog() {
+  const c = costState();
+  const overrides = c.overrides || {};
+  const removed = c.removed || [];
+  const out = [];
+  COST_BUILTIN.forEach((m, i) => {
+    const id = 'b:' + i;
+    if (removed.indexOf(id) >= 0) return;
+    const o = overrides[id] || {};
+    out.push({
+      id: id,
+      stage: o.stage !== undefined ? o.stage : (m.stage || ''),
+      name: o.name !== undefined ? o.name : m.name,
+      spec: o.spec !== undefined ? o.spec : (m.spec || ''),
+      unit: o.unit !== undefined ? o.unit : (m.unit || ''),
+      price: o.price !== undefined ? (num(o.price) || 0) : (num(m.price) || 0)
+    });
+  });
+  (c.custom || []).forEach(m => {
+    out.push({
+      id: 'c:' + m.id, stage: m.stage || '', name: m.name || '',
+      spec: m.spec || '', unit: m.unit || '', price: num(m.price)
+    });
+  });
+  return out;
+}
+
+function costStageList() {
+  const set = new Set();
+  costState().stages.forEach(s => { if (s) set.add(s); });
+  costCatalog().forEach(m => { if (m.stage) set.add(m.stage); });
+  const known = COST_STAGE_ORDER.filter(s => set.has(s));
+  const rest = Array.from(set).filter(s => COST_STAGE_ORDER.indexOf(s) < 0).sort();
+  return known.concat(rest);
+}
+
+function costStagesAll() { return ['全部'].concat(costStageList()); }
+
+function costItems(stage) {
+  const list = costCatalog();
+  return (!stage || stage === '全部') ? list : list.filter(m => m.stage === stage);
+}
+
+/* 材料显示名：名称 + 规格 */
+function matLabel(m) { return (m && m.name ? m.name : '') + (m && m.spec ? ' ' + m.spec : ''); }
+
+/* 从成本单同步：自定义材料走云端 custom_materials，改名/删除/分类尽量读同源 localStorage */
+async function pullCostMaterials(silent) {
+  if (!supa) { if (!silent) toast('离线模式：无法同步成本单'); return false; }
+  try {
+    const { data, error } = await supa.from('custom_materials').select('*');
+    if (error) throw error;
+    const c = costState();
+    const _before = JSON.stringify([c.custom, c.overrides, c.removed, c.stages]);
+    c.custom = (data || []).map(m => ({
+      id: m.id, stage: m.stage || '', name: m.name || '',
+      spec: m.spec || '', unit: m.unit || '', price: num(m.price)
+    }));
+    try {
+      const ov = JSON.parse(localStorage.getItem('cost-mat-overrides-v1') || 'null');
+      if (ov && typeof ov === 'object') c.overrides = ov;
+      const rm = JSON.parse(localStorage.getItem('cost-mat-removed-v1') || 'null');
+      if (Array.isArray(rm)) c.removed = rm;
+      const st = JSON.parse(localStorage.getItem('cost-custom-stages-v1') || 'null');
+      if (Array.isArray(st)) c.stages = st;
+    } catch (e) { /* 不同源时忽略，用内置数据 */ }
+    const _after = JSON.stringify([c.custom, c.overrides, c.removed, c.stages]);
+    c.syncedAt = Date.now();
+    if (_before !== _after) save(); else renderCostSyncInfo();
+    if (!silent) {
+      toast('已同步成本单：共 ' + costCatalog().length + ' 条材料（自定义 ' + c.custom.length + ' 条）');
+      if ($('matMask').classList.contains('show')) renderMat();
+    }
+    return true;
+  } catch (e) {
+    if (!silent) toast('同步失败：' + (e.message || e));
+    return false;
+  }
+}
+
+/* ---------------- 成本单自动同步（实时 + 轮询 + 回页刷新） ---------------- */
+let costSigCache = '', costPollTimer = null, costChannel = null;
+
+function matKeyOf(m) { return [(m.stage || m.cat || ''), m.name || '', m.spec || ''].join('\u0001'); }
+
+function costSignature() {
+  return costCatalog().map(m => [m.id, m.stage, m.name, m.spec, m.unit, m.price].join('|')).join(';;');
+}
+
+/* 当前预算里已选材料与成本单单价不一致的项目 */
+function costStaleList() {
+  const b = getB();
+  const map = {};
+  costCatalog().forEach(m => { map[matKeyOf(m)] = m; });
+  const out = [];
+  (ROW_ORDER[b.variant] || []).forEach(k => {
+    ((b.rows[k] || {}).mats || []).forEach(m => {
+      const hit = map[matKeyOf(m)];
+      if (hit && Math.abs(num(hit.price) - num(m.price)) > 0.0001) {
+        out.push({ row: k, mat: m, price: num(hit.price), unit: hit.unit || m.unit });
+      }
+    });
+  });
+  return out;
+}
+
+function applyCostPrices() {
+  const list = costStaleList();
+  if (!list.length) { toast('没有需要更新的材料单价'); return; }
+  list.forEach(x => { x.mat.price = x.price; if (x.unit) x.mat.unit = x.unit; });
+  save(); renderBudget();
+  toast('已按成本单更新 ' + list.length + ' 项材料单价');
+}
+
+function hhmm(t) {
+  const d = new Date(t);
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+
+function renderCostSyncInfo() {
+  return;
+  const c = costState();
+  const n = costCatalog().length;
+  const el = $('costSyncInfo');
+  if (el) el.textContent = (c.syncedAt ? ('已同步 ' + hhmm(c.syncedAt) + ' · ' + n + ' 条') : (n + ' 条材料'));
+  const ap = $('btnCostApply');
+  if (ap) {
+    const k = costStaleList().length;
+    ap.style.display = k ? '' : 'none';
+    if (k) ap.textContent = '按成本单更新单价(' + k + ')';
+  }
+}
+
+function afterCostSync() {
+  const sig = costSignature();
+  const changed = costSigCache !== '' && sig !== costSigCache;
+  costSigCache = sig;
+  /* 只有材料库真的变了才重画，避免每 45 秒打断正在输入的内容 */
+  if (!changed) return;
+  if ($('matMask') && $('matMask').classList.contains('show')) renderMat();
+  renderBudget();
+}
+
+function startCostAutoSync() {
+  /* ① Supabase Realtime：成本单改了云表就立刻收到 */
+  if (supa && !costChannel) {
+    try {
+      costChannel = supa.channel('bfzy_cost_materials')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'custom_materials' }, () => {
+          pullCostMaterials(true).then(ok => { if (ok) afterCostSync(); });
+        })
+        .subscribe();
+    } catch (e) { costChannel = null; }
+  }
+  /* ② 轮询兜底（Realtime 未开启时也能同步） */
+  if (!costPollTimer) {
+    costPollTimer = setInterval(() => {
+      pullCostMaterials(true).then(ok => { if (ok) afterCostSync(); });
+    }, 45000);
+  }
+  /* ③ 回到页面立刻拉一次 */
+  window.addEventListener('focus', () => {
+    pullCostMaterials(true).then(ok => { if (ok) afterCostSync(); });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') pullCostMaterials(true).then(ok => { if (ok) afterCostSync(); });
+  });
+  /* ④ 成本单与本页同源时，它改价/删项会触发 storage 事件 */
+  window.addEventListener('storage', e => {
+    if (!e || !e.key || e.key.indexOf('cost-') !== 0) return;
+    pullCostMaterials(true).then(ok => { if (ok) afterCostSync(); });
+  });
+}
+
+/* 材质工艺单价表（PPT 里的分类与元/㎡ 单价） */
+const CRAFT_CATS = [
+  { name: '国产纸艺', items: [
+    { n: '白色不圈边', p: 38 }, { n: '白色圈边', p: 41 }, { n: '彩色不圈边', p: 50 }, { n: '彩色圈边', p: 55 }] },
+  { name: '进口纸艺', items: [
+    { n: '白色不圈边', p: 40 }, { n: '白色圈边', p: 48 }, { n: '彩色不圈边', p: 62 }, { n: '彩色圈边', p: 82 }] },
+  { name: '纱艺', items: [
+    { n: '褶皱纱', p: 60 }, { n: '普通欧根纱单层', p: 38 }, { n: '普通欧根纱双层', p: 43 }, { n: '普通欧根纱上色单层', p: 40 }] },
+  { name: 'EVA', items: [
+    { n: '2mm普通颜料', p: 70 }, { n: '3mm普通颜料', p: 75 }, { n: '2mm珠光颜料', p: 102 }, { n: '3mm珠光颜料', p: 108 }] }
+];
+
+
+/* 材质工艺显示：分类·规格（同名规格靠分类区分，如 国产纸艺·白色圈边 / 进口纸艺·白色圈边） */
+function craftText(b) {
+  b = b || getB();
+  const name = String(b.craft || '').trim();
+  if (!name) return '';
+  const hit = CRAFT_CATS.some(c => c.name === b.craftCat && c.items.some(i => i.n === name));
+  return hit ? (b.craftCat + '·' + name) : name;
+}
+
+/* 预算行定义 */
+const ROW_ORDER = { normal: ['core', 'light', 'other', 'assemble'], other: ['core', 'light', 'color', 'wire', 'assemble'] };
+const ROW_LABEL = {
+  core: { normal: '花芯加价', other: '花芯成本' },
+  light: { normal: '加灯加价', other: '加灯成本' },
+  other: { normal: '其他加价', other: '其他成本' },
+  color: { normal: '上色加价', other: '上色成本' },
+  wire: { normal: '铁丝成本', other: '铁丝成本' },
+  assemble: { normal: '组装加价', other: '组装成本' }
+};
+const ROW_CAT = { core: '花心', light: '灯', color: '上色', wire: '粘片', other: '', assemble: '组装' };
+const ROW_HINT = {
+  core: '（选择材料成本里的花芯分类规格输入数量）',
+  light: '（选择材料成本里的灯分类规格输入数量）',
+  color: '（选择材料成本里的上色分类规格输入数量）',
+  wire: '（选择材料成本里的粘片分类规格输入数量）',
+  other: '（选择材料成本里的所有分类规格输入数量）',
+  assemble: '（选择材料成本里的所有分类规格输入数量）'
+};
+const ALL_ROWS = ['core', 'light', 'other', 'color', 'wire', 'assemble'];
+
+function emptyRows() {
+  const o = {};
+  ALL_ROWS.forEach(k => { o[k] = { labor: '', mats: [], note: '' }; });
+  o.wire.edge = '';
+  o.wire.circlePrice = '8';
+  o.wire.flatPrice = '6.5';
+  return o;
+}
+
+function emptyBudget() {
+  return {
+    variant: 'normal',
+    customer: '', date: '', channel: '', delivery: '', address: '',
+    style: '', craft: '', craftCat: '', size: '', remark: '',
+    area: '', areaPrice: '', petal: '', remark2: '',
+    rows: emptyRows(),
+    iron: '', freight: '', multiplier: '2', remark3: '',
+    note: '', warranty: '', aftersale: '', imgs: []
+  };
+}
+
+function emptyOrder() {
+  return {
+    customer: '', phone: '', delivery: '', address: '',
+    version: 1, rows: [], v2: [],
+    freight: 0, install: 0, deposit: '', balance: ''
+  };
+}
+
+function defaultCust() {
+  return {
+    customer: '', date: '', phone: '', delivery: '', address: '',
+    items: [], freight: '0', iron: '0', install: '0', discount: '0', pageImgs: []
+  };
+}
+
+function defaultStore() {
+  return {
+    libVersion: LIB_VERSION,
+    library: SEED_LIB.map(i => ({ ...i })),
+    quotes: [],
+    budget: emptyBudget(),
+    budgetTemplate: null,
+    order: emptyOrder(),
+    cust: defaultCust(),
+    cost: { custom: [], overrides: {}, removed: [], stages: [], syncedAt: 0 }
+  };
+}
+
+function normalize(s) {
+  if (!Array.isArray(s.library) || !s.library.length) s.library = SEED_LIB.map(i => ({ ...i }));
+  if (!Array.isArray(s.quotes)) s.quotes = [];
+  if (!s.budget || typeof s.budget !== 'object') s.budget = emptyBudget();
+  if (!s.order || typeof s.order !== 'object') s.order = emptyOrder();
+  if (!s.cust || typeof s.cust !== 'object') s.cust = defaultCust();
+  if (!s.cost || typeof s.cost !== 'object') s.cost = { custom: [], overrides: {}, removed: [], stages: [], syncedAt: 0 };
+  if (!Array.isArray(s.cust.items)) s.cust.items = [];
+  if (!Array.isArray(s.cust.pageImgs)) s.cust.pageImgs = [];
+  if (!Array.isArray(s.order.rows)) s.order.rows = [];
+  if (!Array.isArray(s.order.v2)) s.order.v2 = [];
+  if (!s.budget.rows || typeof s.budget.rows !== 'object') s.budget.rows = emptyRows();
+  if (!s.budget.variant) s.budget.variant = 'normal';
+  s.quotes.forEach(q => { if (!Array.isArray(q.items)) q.items = []; if (!Array.isArray(q.imgs)) q.imgs = []; });
+  return s;
+}
+
+function ensureIds(s) {
+  (s.quotes || []).forEach(q => {
+    if (!q.id) q.id = nid();
+    (q.items || []).forEach(it => { if (!it.id) it.id = nid(); });
+  });
+  (s.order.rows || []).forEach(r => { if (!r.id) r.id = nid(); });
+  (s.order.v2 || []).forEach(r => { if (!r.id) r.id = nid(); });
+  (s.cust.items || []).forEach(it => { if (!it.id) it.id = nid(); });
+}
+
+function hydrate(raw, imgStore) {
+  const s = Object.assign(defaultStore(), raw || {});
+  migrateData(s, imgStore);
+  restoreImages(s, imgStore);
+  normalize(s);
+  ensureIds(s);
+  return s;
+}
+
+function load() {
+  let raw = null;
+  try { raw = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) { console.warn('本地数据解析失败', e); }
+  if (!raw) raw = defaultStore();
+  if (raw.libVersion !== LIB_VERSION) {
+    raw.library = SEED_LIB.map(i => ({ ...i }));
+    raw.libVersion = LIB_VERSION;
+  }
+  return hydrate(raw, getImgStore());
+}
+
+function save() {
+  clearTimeout(save._t);
+  save._t = setTimeout(saveNow, 420);
+}
+
+function saveNow() {
+  clearTimeout(save._t);
+  try {
+    ensureIds(store);
+    const imgStore = getImgStore();
+    const clean = extractImages(store, imgStore);
+    setImgStore(imgStore);
+    localStorage.setItem(K, JSON.stringify(clean));
+    schedulePush(clean);
+  } catch (e) {
+    reportError('本地保存失败', e);
+  }
+}
+
+let store = load();
+
+/* ------------------------------------------------------------------
+   4. 状态
+   ------------------------------------------------------------------ */
+let view = 'quote';
+let subQuote = 'rec';
+let subBudget = 'quick';
+let subOrder = 'price';
+let orderVer = 1;
+let activeTab = null;
+
+const getRec = id => (store.quotes || []).find(q => q.id === id) || null;
+const getItem = (rec, id) => rec && (rec.items || []).find(x => x.id === id);
+
+function getB() {
+  if (!store.budget || typeof store.budget !== 'object') store.budget = emptyBudget();
+  const b = store.budget;
+  if (!b.rows || typeof b.rows !== 'object') b.rows = emptyRows();
+  ALL_ROWS.forEach(k => {
+    if (!b.rows[k] || typeof b.rows[k] !== 'object') b.rows[k] = { labor: '', mats: [], note: '' };
+    if (!Array.isArray(b.rows[k].mats)) b.rows[k].mats = [];
+  });
+  const w = b.rows.wire;
+  if (w.circlePrice == null || w.circlePrice === '') w.circlePrice = '8';
+  if (w.flatPrice == null || w.flatPrice === '') w.flatPrice = '6.5';
+  if (!w.edge) w.edge = '';
+  if (!b.variant) b.variant = 'normal';
+  if (!Array.isArray(b.imgs)) b.imgs = [];
+  if (b.multiplier == null || b.multiplier === '') b.multiplier = '2';
+  if (b.warranty == null) b.warranty = '';
+  if (b.aftersale == null) b.aftersale = '';
+  /* 旧工艺名（如「白色木耳边」）已不在工艺表里，清掉以免误显示 */
+  if (b.variant === 'normal' && b.craft) {
+    const hit = CRAFT_CATS.some(c =>
+      c.items.some(i => i.n === b.craft) && (!b.craftCat || c.name === b.craftCat));
+    if (!hit) { b.craft = ''; b.craftCat = ''; }
+  }
+  return b;
+}
+
+function getO() {
+  if (!store.order || typeof store.order !== 'object') store.order = emptyOrder();
+  const o = store.order;
+  if (!Array.isArray(o.rows)) o.rows = [];
+  if (!Array.isArray(o.v2)) o.v2 = [];
+  return o;
+}
+
+function getC() {
+  if (!store.cust || typeof store.cust !== 'object') store.cust = defaultCust();
+  const c = store.cust;
+  if (!Array.isArray(c.items)) c.items = [];
+  if (!Array.isArray(c.pageImgs)) c.pageImgs = [];
+  if (!c.freight) c.freight = '0';
+  if (!c.iron) c.iron = '0';
+  if (!c.install) c.install = '0';
+  if (!c.discount) c.discount = '0';
+  return c;
+}
+
+function emptyRow() { return { id: nid(), h: { name: '', size: '', qty: '', price: '' }, l: { size: '', qty: '', price: '' }, s: { size: '', qty: '', price: '' }, b: { qty: '', price: '' }, img: [] }; }
+function emptyV2() { return { id: nid(), name: '', color: '', size: '', qty: '', unit: '个', price: '', disc: '', note: '', img: [] }; }
+
+function findLib(name) {
+  const n = String(name || '').trim();
+  if (!n) return null;
+  return store.library.find(i => i.name === n) || store.library.find(i => i.name.includes(n) || n.includes(i.name)) || null;
+}
+
+/* ------------------------------------------------------------------
+   5. 图片读取 / 压缩 / 拖放
+   ------------------------------------------------------------------ */
+function readFile(file) {
+  return new Promise(res => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = () => res('');
+    r.readAsDataURL(file);
+  });
+}
+
+function compress(dataUrl, maxLen) {
+  return new Promise(res => {
+    if (!dataUrl) return res('');
+    const img = new Image();
+    img.onload = () => {
+      let w = img.width, h = img.height;
+      if (!w || !h) return res(dataUrl);
+      const sc = Math.min(1, maxLen / Math.max(w, h));
+      w = Math.round(w * sc); h = Math.round(h * sc);
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      res(c.toDataURL('image/jpeg', 0.72));
+    };
+    img.onerror = () => res(dataUrl);
+    img.src = dataUrl;
+  });
+}
+
+async function pickImages(max, existing, cb) {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true;
+  inp.onchange = async () => {
+    const room = Math.max(0, max - (existing || 0));
+    const files = Array.from(inp.files || []).slice(0, room);
+    if (inp.files && inp.files.length > room) toast('最多还能添加 ' + room + ' 张图片');
+    const urls = [];
+    for (const f of files) {
+      const raw = await readFile(f);
+      urls.push(await compress(raw, 1000));
+    }
+    cb(urls);
+  };
+  inp.click();
+}
+
+function imgArray(key) {
+  const p = String(key || '').split(':');
+  if (p[0] === 'rec') { const r = getRec(p[1]); if (!r) return null; return (r.imgs = r.imgs || []); }
+  if (p[0] === 'note' || p[0] === 'desc') {
+    const r = getRec(p[1]); if (!r) return null;
+    const it = getItem(r, p[2]); if (!it) return null;
+    const f = p[0] === 'note' ? 'noteImgs' : 'descImgs';
+    return (it[f] = it[f] || []);
+  }
+  if (p[0] === 'budget') { const b = getB(); return (b.imgs = b.imgs || []); }
+  if (p[0] === 'custpage') { const c = getC(); const i = +p[1]; c.pageImgs[i] = c.pageImgs[i] || []; return c.pageImgs[i]; }
+  if (p[0] === 'orow') { const r = (getO().rows)[+p[1]]; if (!r) return null; return (r.img = r.img || []); }
+  if (p[0] === 'ov2') { const r = (getO().v2)[+p[1]]; if (!r) return null; return (r.img = r.img || []); }
+  return null;
+}
+
+let dragEl = null;
+document.addEventListener('dragenter', e => {
+  const dz = e.target.closest ? e.target.closest('[data-drop]') : null;
+  if (!dz) return;
+  e.preventDefault();
+  if (dragEl && dragEl !== dz) dragEl.classList.remove('drag-over');
+  dragEl = dz; dz.classList.add('drag-over');
+});
+document.addEventListener('dragover', e => {
+  const dz = e.target.closest ? e.target.closest('[data-drop]') : null;
+  if (!dz) return;
+  e.preventDefault();
+  if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+  if (dragEl && dragEl !== dz) dragEl.classList.remove('drag-over');
+  dragEl = dz; dz.classList.add('drag-over');
+});
+document.addEventListener('dragleave', e => {
+  const dz = e.target.closest ? e.target.closest('[data-drop]') : null;
+  if (!dz) return;
+  if (e.relatedTarget && dz.contains(e.relatedTarget)) return;
+  dz.classList.remove('drag-over');
+  if (dragEl === dz) dragEl = null;
+});
+document.addEventListener('drop', async e => {
+  const dz = e.target.closest ? e.target.closest('[data-drop]') : null;
+  if (!dz) return;
+  e.preventDefault();
+  dz.classList.remove('drag-over'); dragEl = null;
+  const arr = imgArray(dz.dataset.drop);
+  if (!arr) return;
+  const max = parseInt(dz.dataset.max || '6', 10) || 6;
+  const files = Array.from((e.dataTransfer && e.dataTransfer.files) || []).filter(f => f.type.startsWith('image/'));
+  if (!files.length) return;
+  if (arr.length >= max) { toast('最多 ' + max + ' 张图片'); return; }
+  for (const f of files.slice(0, max - arr.length)) {
+    const raw = await readFile(f);
+    arr.push(await compress(raw, 1000));
+  }
+  save(); refresh();
+});
+
+/* ------------------------------------------------------------------
+   6. 图片片段
+   ------------------------------------------------------------------ */
+function thumbHtml(list, key) {
+  return (list || []).map((u, i) =>
+    '<span class="thumb"><img src="' + u + '" alt="" data-zoom>' +
+    '<button class="x" type="button" data-act="delimg" data-key="' + esc(key) + '" data-i="' + i + '">×</button></span>'
+  ).join('');
+}
+
+function phInner(list, key, max) {
+  const has = list && list.length;
+  const add = '<button class="imgadd" type="button" data-act="addimg" data-key="' + esc(key) + '">＋</button>';
+  if (!has) return '<span>图片</span><span class="ph-hint">点击或拖拽图片到这里</span>';
+  return thumbHtml(list, key) + add;
+}
+
+function phBox(list, key, max, extraCls) {
+  const has = list && list.length;
+  return '<div class="phbox' + (has ? ' has' : '') + (extraCls ? ' ' + extraCls : '') + '" data-drop="' + esc(key) + '" data-max="' + (max || 9) + '">' +
+    phInner(list, key, max) + '</div>';
+}
+
+/* ------------------------------------------------------------------
+   7. 报价表 · 报价记录
+   ------------------------------------------------------------------ */
+function recTotal(rec) {
+  return (rec.items || []).reduce((s, it) => s + ev(it.price), 0);
+}
+
+function itemHtml(rec, it) {
+  const nk = 'note:' + rec.id + ':' + it.id;
+  const dk = 'desc:' + rec.id + ':' + it.id;
+  return '' +
+    '<tr>' +
+      '<td class="sel" rowspan="2"><input type="checkbox" data-sel="' + rec.id + '|' + it.id + '"' + (it.sel ? ' checked' : '') + '></td>' +
+      '<td class="cell"><span class="cl">样式名称</span>' +
+        '<input data-rec="' + rec.id + '" data-item="' + it.id + '" data-k="name" value="' + esc(it.name) + '" list="libList" placeholder="输入文字"></td>' +
+      '<td class="cell"><span class="cl">材质工艺</span>' +
+        '<input data-rec="' + rec.id + '" data-item="' + it.id + '" data-k="material" value="' + esc(it.material) + '" placeholder="输入文字"></td>' +
+      '<td class="price"><span class="cl">报价</span>' +
+        '<input data-rec="' + rec.id + '" data-item="' + it.id + '" data-k="price" value="' + esc(it.price) + '" placeholder="0"></td>' +
+      '<td class="imgcell" rowspan="2"><span class="cl">备注（可附图）</span>' +
+        '<input class="notein" data-rec="' + rec.id + '" data-item="' + it.id + '" data-k="note" value="' + esc(it.note) + '" placeholder="文字备注">' +
+        '<div class="imgwrap">' + thumbHtml(it.noteImgs, nk) +
+        '<button class="imgadd" type="button" data-act="addimg" data-key="' + esc(nk) + '">＋图</button></div></td>' +
+      '<td class="imgcell" rowspan="2"><span class="cl">说明（可附图）</span>' +
+        '<input class="notein" data-rec="' + rec.id + '" data-item="' + it.id + '" data-k="desc" value="' + esc(it.desc) + '" placeholder="文字说明">' +
+        '<div class="imgwrap">' + thumbHtml(it.descImgs, dk) +
+        '<button class="imgadd" type="button" data-act="addimg" data-key="' + esc(dk) + '">＋图</button></div></td>' +
+    '</tr>' +
+    '<tr>' +
+      '<td class="cell"><span class="cl">尺寸</span>' +
+        '<input data-rec="' + rec.id + '" data-item="' + it.id + '" data-k="size" value="' + esc(it.size) + '" placeholder="输入文字"></td>' +
+      '<td class="cell"><span class="cl">数据</span>' +
+        '<input data-rec="' + rec.id + '" data-item="' + it.id + '" data-k="data" value="' + esc(it.data) + '" placeholder="输入文字"></td>' +
+      '<td class="ops">' +
+        '<span class="lnk" data-act="tobudget" data-rec="' + rec.id + '" data-item="' + it.id + '">◎ 查看快速预算报价表</span>' +
+        '<span class="lnk warn" data-act="tocust" data-rec="' + rec.id + '" data-item="' + it.id + '">转报客户预算表</span>' +
+        '<span class="lnk" data-act="delitem" data-rec="' + rec.id + '" data-item="' + it.id + '" style="color:#C00000">删除</span>' +
+      '</td>' +
+    '</tr>';
+}
+
+function recHtml(rec) {
+  const items = rec.items && rec.items.length ? rec.items : [];
+  const body = items.length
+    ? items.map(it => itemHtml(rec, it)).join('')
+    : '<tr><td class="sel"></td><td class="cell" colspan="5" style="color:#93A3BE;padding:14px">该记录还没有报价项，点击下方「＋ 新增报价项」</td></tr>';
+  return '' +
+    '<div class="rec" data-rec="' + rec.id + '">' +
+      '<div class="rec-photo">' + phBox(rec.imgs, 'rec:' + rec.id, 9) +
+        '<div class="muted" style="font-size:11px;text-align:center">整单参考图</div>' +
+      '</div>' +
+      '<div class="rec-body">' +
+        '<div class="rec-bar">' +
+          '<span class="rec-total">整单合计 <b data-total="' + rec.id + '">' + fmt(recTotal(rec)) + '</b></span>' +
+          '<span class="grow"></span>' +
+          '<button class="btn tiny" data-act="additem" data-rec="' + rec.id + '">＋ 新增报价项</button>' +
+          '<button class="btn tiny ghost" data-act="tocustall" data-rec="' + rec.id + '">整单转报客户预算表</button>' +
+          '<button class="btn tiny ghost" data-act="toorderrec" data-rec="' + rec.id + '">整单转订单表</button>' +
+          '<button class="btn tiny red" data-act="delrec" data-rec="' + rec.id + '">删除记录</button>' +
+        '</div>' +
+        '<table class="qtable">' +
+          '<colgroup><col style="width:32px"><col style="width:19%"><col style="width:19%"><col style="width:22%"><col style="width:20%"><col style="width:20%"></colgroup>' +
+          '<thead><tr>' +
+            '<th style="background:#D9E2F3"></th>' +
+            '<th><span class="cl">客户姓名</span><input data-rec="' + rec.id + '" data-rf="customer" value="' + esc(rec.customer) + '"></th>' +
+            '<th><span class="cl">报价日期</span><input data-rec="' + rec.id + '" data-rf="date" value="' + esc(rec.date) + '"></th>' +
+            '<th><span class="cl">渠道 / 预计送货</span>' +
+              '<input data-rec="' + rec.id + '" data-rf="channel" value="' + esc(rec.channel) + '" placeholder="渠道" style="font-size:12px">' +
+              '<input data-rec="' + rec.id + '" data-rf="delivery" value="' + esc(rec.delivery) + '" placeholder="预计送货日期" style="font-size:12px"></th>' +
+            '<th colspan="2"><span class="cl">送货地址</span><input data-rec="' + rec.id + '" data-rf="address" value="' + esc(rec.address) + '"></th>' +
+          '</tr></thead>' +
+          '<tbody>' + body + '</tbody>' +
+        '</table>' +
+      '</div>' +
+    '</div>';
+}
+
+function renderRecs() {
+  const box = $('recList');
+  if (!store.quotes.length) {
+    box.innerHTML = '<div class="card"><div class="empty">暂无报价记录<br>点击右上角「＋ 新增报价记录」开始，或从快速预算表「存为报价记录」生成</div></div>';
+    updateSelCount();
+    return;
+  }
+  box.innerHTML = store.quotes.map(recHtml).join('');
+  updateSelCount();
+  syncSelAll();
+}
+
+function updateRecTotal(recId) {
+  const rec = getRec(recId); if (!rec) return;
+  const el = document.querySelector('[data-total="' + recId + '"]');
+  if (el) el.textContent = fmt(recTotal(rec));
+}
+
+function selectedItems() {
+  const out = [];
+  store.quotes.forEach(q => (q.items || []).forEach(it => { if (it.sel) out.push({ rec: q, item: it }); }));
+  return out;
+}
+
+function updateSelCount() {
+  const n = selectedItems().length;
+  const el = $('selCount');
+  if (el) el.textContent = '已选 ' + n + ' 项';
+}
+
+function syncSelAll() {
+  const all = $('selAll'); if (!all) return;
+  const total = store.quotes.reduce((s, q) => s + (q.items || []).length, 0);
+  const sel = selectedItems().length;
+  all.checked = total > 0 && sel === total;
+  all.indeterminate = sel > 0 && sel < total;
+}
+
+/* ------------------------------------------------------------------
+   8. 报价表 · 报价库
+   ------------------------------------------------------------------ */
+function renderLib() {
+  const kw = ($('libSearch').value || '').trim().toLowerCase();
+  const rows = store.library.filter(i =>
+    !kw || String(i.name).toLowerCase().includes(kw) ||
+    String(i.material || '').toLowerCase().includes(kw) ||
+    String(i.note || '').toLowerCase().includes(kw)
+  );
+  const tb = $('libBody');
+  if (!rows.length) {
+    tb.innerHTML = '<tr><td colspan="6"><div class="empty">没有匹配的报价项，点击右上角「＋ 新增报价项」维护价格库</div></td></tr>';
+    return;
+  }
+  tb.innerHTML = rows.map(i => '' +
+    '<tr data-librow="' + i.id + '">' +
+      '<td><input class="celledit" data-lib="' + i.id + '" data-lk="name" value="' + esc(i.name) + '"></td>' +
+      '<td><input class="celledit" data-lib="' + i.id + '" data-lk="material" value="' + esc(i.material) + '"></td>' +
+      '<td class="num"><input class="celledit num" data-lib="' + i.id + '" data-lk="price" value="' + esc(i.price) + '"></td>' +
+      '<td class="center"><input class="celledit" data-lib="' + i.id + '" data-lk="unit" value="' + esc(i.unit) + '" style="text-align:center"></td>' +
+      '<td><input class="celledit" data-lib="' + i.id + '" data-lk="note" value="' + esc(i.note) + '"></td>' +
+      '<td class="center"><button class="btn tiny red" data-act="dellib" data-id="' + i.id + '">删除</button></td>' +
+    '</tr>'
+  ).join('');
+  syncDatalist();
+}
+
+function syncDatalist() {
+  const dl = $('libList');
+  if (dl) dl.innerHTML = store.library.map(i =>
+    '<option value="' + esc(i.name) + '" data-price="' + esc(i.price) + '" data-mat="' + esc(i.material) + '"></option>'
+  ).join('');
+}
+
+/* ------------------------------------------------------------------
+   9. 预算表
+   ------------------------------------------------------------------ */
+function matSum(list) {
+  return (list || []).reduce((s, m) => s + ev(m.qty) * ev(m.price), 0);
+}
+
+/* 把用户输入的原始式子回显成「原式=结果」，例如 2*3 → 2*3=6 */
+function isExpr(raw) {
+  return /[+\-*/()（）]/.test(String(raw == null ? '' : raw).trim());
+}
+function exprShow(raw, val) {
+  const r = String(raw == null ? '' : raw).trim();
+  if (!r) return qf(val);
+  return isExpr(r) ? (r + '=' + qf(val)) : r;
+}
+/* 材料明细 → 2*3=6×12=72（数量或单价带公式时展开） */
+function moneyShow(raw, val) {
+  return isExpr(raw) ? (String(raw).trim() + '=' + fmt(val)) : fmt(val);
+}
+
+function matsEq(list) {
+  return (list || []).map(m => {
+    const q = ev(m.qty), p = ev(m.price);
+    const qs = exprShow(m.qty, q), ps = exprShow(m.price, p);
+    const qpart = isExpr(m.qty) ? '(' + qs + ')' : qs;
+    const ppart = isExpr(m.price) ? '(' + ps + ')' : ps;
+    return qpart + '×' + ppart + '=' + qf(q * p);
+  }).join(' ＋ ');
+}
+
+function budgetTotals() {
+  const b = getB();
+  const area = ev(b.area);
+  const areaCost = area * ev(b.areaPrice);
+  const list = ROW_ORDER[b.variant] || ROW_ORDER.normal;
+  const rows = {};
+  let rowsSum = 0;
+  list.forEach(k => {
+    const r = b.rows[k];
+    const mat = matSum(r.mats);
+    const labor = ev(r.labor);
+    let total = mat + labor;
+    if (k === 'wire') {
+      const unit = r.edge === 'circle' ? ev(r.circlePrice) : r.edge === 'flat' ? ev(r.flatPrice) : 0;
+      total += unit * area;
+    }
+    rows[k] = { mat: mat, labor: labor, total: total };
+    rowsSum += total;
+  });
+  const cost = areaCost + rowsSum;
+  const mult = ev(b.multiplier) || 1;
+  const iron = ev(b.iron), freight = ev(b.freight);
+  return { area: area, areaCost: areaCost, rows: rows, rowsSum: rowsSum, cost: cost, mult: mult, iron: iron, freight: freight, sell: cost * mult + iron + freight };
+}
+
+function labelOf(k) {
+  const b = getB();
+  return (ROW_LABEL[k] && ROW_LABEL[k][b.variant]) || k;
+}
+
+function chipsHtml(k) {
+  const r = getB().rows[k];
+  return (r.mats || []).map((m, i) =>
+    '<span class="chip">' + esc(matLabel(m)) + '×' + esc(m.qty) + esc(m.unit || '') +
+    '<button class="cx" type="button" data-act="delmat" data-row="' + k + '" data-i="' + i + '">×</button></span>'
+  ).join('');
+}
+
+function matCellHtml(k, span) {
+  return '<td class="matcell"' + (span ? ' colspan="' + span + '"' : '') + '>' +
+    '<button class="matbtn" type="button" data-act="pickmat" data-row="' + k + '">材料</button>' +
+    '<div class="chips">' + chipsHtml(k) + '</div>' +
+  '</td>';
+}
+
+function calcCellHtml(k) {
+  return '<td class="calc">' +
+    '<span class="cf" data-cf="' + k + '"></span>' +
+    '<b class="cv" data-sum="' + k + '">—</b>' +
+    '<span class="hint">根据数量和单价计算价格</span>' +
+  '</td>';
+}
+
+function normalBudgetHtml() {
+  const b = getB();
+  const bodyRows = ['core', 'light', 'other', 'assemble'].map(k => '' +
+    '<tr>' +
+      '<td class="k">' + labelOf(k) + '</td>' +
+      '<td colspan="2" class="lc"><input class="num" data-bf="rows.' + k + '.labor" value="' + esc(b.rows[k].labor) + '" placeholder="人工"></td>' +
+      matCellHtml(k, 2) +
+      calcCellHtml(k) +
+    '</tr>').join('');
+  return '<table class="btable">' +
+    '<colgroup><col style="width:19%"><col style="width:13%"><col style="width:9%"><col style="width:13%"><col style="width:26%"><col style="width:20%"></colgroup>' +
+    '<thead><tr>' +
+      '<th><span class="cl">客户姓名</span><input data-bf="customer" value="' + esc(b.customer) + '"></th>' +
+      '<th><span class="cl">报价日期</span><input data-bf="date" value="' + esc(b.date) + '"></th>' +
+      '<th><span class="cl">渠道</span><input data-bf="channel" value="' + esc(b.channel) + '"></th>' +
+      '<th><span class="cl">预计送货日期</span><input data-bf="delivery" value="' + esc(b.delivery) + '"></th>' +
+      '<th colspan="2"><span class="cl">送货地址</span><input data-bf="address" value="' + esc(b.address) + '"></th>' +
+    '</tr></thead>' +
+    '<tbody>' +
+      '<tr>' +
+        '<td class="k">样式名称</td>' +
+        '<td><input data-bf="style" value="' + esc(b.style) + '" placeholder="输入文字"></td>' +
+        '<td class="k">材质工艺</td>' +
+        '<td><button class="matbtn" type="button" data-act="pickcraft">' + (b.craft ? esc(craftText(b)) : '选择') + '</button></td>' +
+        '<td class="k big">尺寸</td>' +
+        '<td><input data-bf="size" value="' + esc(b.size) + '" placeholder="输入数字"></td>' +
+      '</tr>' +
+      '<tr>' +
+        '<td class="k big">面积</td>' +
+        '<td><input class="num" data-bf="area" value="' + esc(b.area) + '" placeholder="输入数字">' +
+          '<span class="calnote" data-cnote="1"></span></td>' +
+        '<td class="k">面积单价</td>' +
+        '<td><input class="num" data-bf="areaPrice" value="' + esc(b.areaPrice) + '" placeholder="选择后匹配">' +
+          '<span class="hint">选择后匹配（可手动更改）</span>' +
+          '<span class="hint num" data-areacalc="1"></span></td>' +
+        '<td class="k">花瓣尺寸</td>' +
+        '<td><input data-bf="petal" value="' + esc(b.petal) + '" placeholder="输入数字"></td>' +
+      '</tr>' +
+      bodyRows +
+      '<tr>' +
+        '<td class="k">铁艺</td>' +
+        '<td><input class="num" data-bf="iron" value="' + esc(b.iron) + '" placeholder="输入数字"></td>' +
+        '<td class="k">运费</td>' +
+        '<td><input class="num" data-bf="freight" value="' + esc(b.freight) + '" placeholder="输入数字"></td>' +
+        '<td class="k rate">倍率</td>' +
+        '<td class="ratev"><input class="num" data-bf="multiplier" value="' + esc(b.multiplier) + '" placeholder="2（可更改）"></td>' +
+      '</tr>' +
+    '</tbody>' +
+  '</table>';
+}
+
+function otherBudgetHtml() {
+  const b = getB();
+
+  const w = b.rows.wire;
+  const wireRow = '' +
+    '<tr>' +
+      '<td class="k">铁丝成本</td>' +
+      '<td class="eq" style="text-align:left;font-size:11px;white-space:normal;line-height:1.25">自动匹配面积计算选择的圈边与否单价</td>' +
+      '<td class="wirecell"><label><input type="checkbox" data-wire="circle"' + (w.edge === 'circle' ? ' checked' : '') + '> 圈边</label>' +
+        '<div style="display:flex;gap:3px;justify-content:center;align-items:center;margin-top:2px"><input class="wprice" data-bf="rows.wire.circlePrice" value="' + esc(w.circlePrice) + '"><span style="font-size:10px">元/㎡</span></div></td>' +
+      '<td class="wirecell"><label><input type="checkbox" data-wire="flat"' + (w.edge === 'flat' ? ' checked' : '') + '> 不圈边</label>' +
+        '<div style="display:flex;gap:3px;justify-content:center;align-items:center;margin-top:2px"><input class="wprice" data-bf="rows.wire.flatPrice" value="' + esc(w.flatPrice) + '"><span style="font-size:10px">元/㎡</span></div></td>' +
+      matCellHtml('wire') +
+      calcCellHtml('wire') +
+      '<td><input data-bf="rows.wire.note" value="' + esc(w.note) + '" placeholder="备注" style="font-size:11px"></td>' +
+    '</tr>';
+
+  // 顺序：core light color wire assemble
+  const parts = ['core', 'light', 'color', 'assemble'];
+  let body = '';
+  parts.forEach(k => {
+    body += '' +
+      '<tr>' +
+        '<td class="k">' + labelOf(k) + '</td>' +
+        '<td colspan="2" class="lc"><input class="num" data-bf="rows.' + k + '.labor" value="' + esc(b.rows[k].labor) + '" placeholder="人工"></td>' +
+        matCellHtml(k, 2) +
+        calcCellHtml(k) +
+        '<td><input data-bf="rows.' + k + '.note" value="' + esc(b.rows[k].note) + '" placeholder="备注" style="font-size:11px"></td>' +
+      '</tr>';
+    if (k === 'color') body += wireRow;
+  });
+
+  return '<table class="btable">' +
+    '<colgroup><col style="width:16%"><col style="width:11%"><col style="width:14%"><col style="width:13%"><col style="width:16%"><col style="width:16%"><col style="width:14%"></colgroup>' +
+    '<thead><tr>' +
+      '<th><span class="cl">客户姓名</span><input data-bf="customer" value="' + esc(b.customer) + '"></th>' +
+      '<th><span class="cl">报价日期</span><input data-bf="date" value="' + esc(b.date) + '"></th>' +
+      '<th><span class="cl">渠道</span><input data-bf="channel" value="' + esc(b.channel) + '"></th>' +
+      '<th><span class="cl">预计送货日期</span><input data-bf="delivery" value="' + esc(b.delivery) + '"></th>' +
+      '<th colspan="3"><span class="cl">送货地址</span><input data-bf="address" value="' + esc(b.address) + '"></th>' +
+    '</tr></thead>' +
+    '<tbody>' +
+      '<tr>' +
+        '<td class="k">样式名称</td>' +
+        '<td><input data-bf="style" value="' + esc(b.style) + '" placeholder="输入文字"></td>' +
+        '<td class="k">材质工艺</td>' +
+        '<td><input data-bf="craft" value="' + esc(b.craft) + '" placeholder="输入文字"></td>' +
+        '<td class="k">尺寸</td>' +
+        '<td><input data-bf="size" value="' + esc(b.size) + '" placeholder="输入数字"></td>' +
+        '<td><input data-bf="remark" value="' + esc(b.remark) + '" placeholder="备注" style="font-size:11px"></td>' +
+      '</tr>' +
+      '<tr>' +
+        '<td class="k">面积</td>' +
+        '<td><input class="num" data-bf="area" value="' + esc(b.area) + '" placeholder="输入数字">' +
+          '<span class="calnote" data-cnote="1"></span></td>' +
+        '<td class="k">主材质面积单价</td>' +
+        '<td><div class="apcell"><input class="num" data-bf="areaPrice" value="' + esc(b.areaPrice) + '" placeholder="选择后匹配">' +
+          '<button class="lnkbtn" type="button" data-act="pickcraft">' + (b.craft ? '改选' : '选择') + '</button></div>' +
+          '<span class="hint">元/㎡ · 选择后自动匹配，可手动改</span>' +
+          '<span class="hint num" data-areacalc="1"></span></td>' +
+        '<td class="k">花瓣尺寸</td>' +
+        '<td><input data-bf="petal" value="' + esc(b.petal) + '" placeholder="输入数字"></td>' +
+        '<td><input data-bf="remark2" value="' + esc(b.remark2) + '" placeholder="备注" style="font-size:11px"></td>' +
+      '</tr>' +
+      body +
+      '<tr>' +
+        '<td class="k">铁艺</td>' +
+        '<td><input class="num" data-bf="iron" value="' + esc(b.iron) + '" placeholder="输入数字"></td>' +
+        '<td class="k">运费</td>' +
+        '<td><input class="num" data-bf="freight" value="' + esc(b.freight) + '" placeholder="输入数字"></td>' +
+        '<td class="k rate">倍率</td>' +
+        '<td class="ratev"><input class="num" data-bf="multiplier" value="' + esc(b.multiplier) + '" placeholder="2（可更改）"></td>' +
+        '<td><input data-bf="remark3" value="' + esc(b.remark3) + '" placeholder="备注" style="font-size:11px"></td>' +
+      '</tr>' +
+    '</tbody>' +
+  '</table>';
+}
+
+function renderBudget() {
+  const b = getB();
+  $('bzTableHost').innerHTML = b.variant === 'other' ? otherBudgetHtml() : normalBudgetHtml();
+  $('bz_note').value = b.note || '';
+  if ($('bz_warranty')) $('bz_warranty').value = b.warranty || '';
+  if ($('bz_aftersale')) $('bz_aftersale').value = b.aftersale || '';
+  $$('[data-variant]').forEach(x => x.classList.toggle('active', x.dataset.variant === b.variant));
+  renderBudgetPhoto();
+  calcBudget();
+  renderCostSyncInfo();
+}
+
+function renderBudgetPhoto() {
+  const b = getB();
+  const box = $('bzPhoto');
+  if (!box) return;
+  box.className = 'phbox' + (b.imgs && b.imgs.length ? ' has' : '');
+  box.dataset.drop = 'budget';
+  box.dataset.max = '9';
+  box.innerHTML = phInner(b.imgs, 'budget', 9);
+}
+
+function calcBudget() {
+  const t = budgetTotals();
+  const b = getB();
+  const list = ROW_ORDER[b.variant] || ROW_ORDER.normal;
+  list.forEach(k => {
+    const x = t.rows[k] || { mat: 0, labor: 0, total: 0 };
+    const el = document.querySelector('[data-sum="' + k + '"]');
+    if (el) el.textContent = x.total ? fmt(x.total) : '—';
+    const cf = document.querySelector('[data-cf="' + k + '"]');
+    if (!cf) return;
+    if (k === 'wire') {
+      const r = b.rows.wire;
+      const unit = r.edge === 'circle' ? ev(r.circlePrice) : r.edge === 'flat' ? ev(r.flatPrice) : 0;
+      const unitName = r.edge === 'circle' ? '圈边' : '不圈边';
+      cf.textContent = unit
+        ? ('面积 ' + exprShow(b.area, t.area) + ' × ' + unitName + ' ' + qf(unit) + ' = ' + qf(unit * t.area))
+        : '请选择圈边 / 不圈边并填单价';
+    } else {
+      const rr = b.rows[k];
+      const laborTxt = String(rr.labor || '').trim();
+      const laborShow = laborTxt ? exprShow(laborTxt, x.labor) : '0';
+      const matsAll = matsEq(rr.mats);
+      if (!x.total && !laborTxt && !matsAll) {
+        cf.textContent = '人工 + 材料';
+      } else if (matsAll) {
+        cf.textContent = '人工 ' + laborShow + ' ＋ 材料 ' + matsAll + ' = ' + qf(x.total);
+      } else {
+        cf.textContent = '人工 ' + laborShow + ' ＋ 材料 0 = ' + qf(x.total);
+      }
+    }
+  });
+  const cns = document.querySelectorAll('[data-cnote]');
+  cns.forEach(el => { el.textContent = isExpr(b.area) ? exprShow(b.area, t.area) : ''; });
+  const ac = document.querySelectorAll('[data-areacalc]');
+  ac.forEach(el => {
+    el.textContent = t.areaCost
+      ? (exprShow(b.area, t.area) + ' × ' + exprShow(b.areaPrice, ev(b.areaPrice)) + ' = ' + fmt(t.areaCost))
+      : '';
+  });
+  const c = $('bzCost'); if (c) c.textContent = fmt(t.cost);
+  const s = $('bzSell'); if (s) s.textContent = fmt(t.sell);
+
+  /* 成本合计 = 面积 + 各行 */
+  const parts = [];
+  if (t.areaCost) {
+    parts.push('面积 ' + exprShow(b.area, t.area) + '×' + exprShow(b.areaPrice, ev(b.areaPrice)) + '=' + fmt(t.areaCost));
+  }
+  list.forEach(k => {
+    const x = t.rows[k];
+    if (!x || !x.total) return;
+    const rr = b.rows[k];
+    let eq;
+    if (k === 'wire') {
+      const unit = rr.edge === 'circle' ? ev(rr.circlePrice) : rr.edge === 'flat' ? ev(rr.flatPrice) : 0;
+      eq = exprShow(b.area, t.area) + '×' + qf(unit) + '=' + qf(x.total);
+    } else {
+      const lt = String(rr.labor || '').trim();
+      const mLabor = lt ? ('人工 ' + exprShow(lt, x.labor)) : '';
+      const mMat = matsEq(rr.mats) ? ('材料 ' + matsEq(rr.mats)) : '';
+      const both = mLabor && mMat;
+      eq = (both ? '(' : '') + [mLabor, mMat].filter(Boolean).join('＋') + (both ? ')' : '') + '=' + qf(x.total);
+    }
+    parts.push(labelOf(k).replace(/[加成本价]/g, '') + ' ' + eq);
+  });
+  const cf = $('bzCostFormula');
+  if (cf) {
+    cf.textContent = parts.length ? (parts.join(' + ') + ' = ' + fmt(t.cost)) : '（暂无明细）';
+  }
+  /* 售价 = 成本 × 倍率 + 铁艺 + 运费 */
+  const sf = $('bzSellFormula');
+  if (sf) {
+    const base = t.cost * t.mult;
+    sf.innerHTML =
+      '<span class="pfx">' + fmt(t.cost) + ' × 倍率 ' + exprShow(b.multiplier, t.mult) + ' = ' + fmt(base) + '</span>' +
+      '<span class="pout">' + fmt(base) + '</span>' +
+      ' ＋ 铁艺 ' + moneyShow(b.iron, t.iron) + ' ＋ 运费 ' + moneyShow(b.freight, t.freight) +
+      ' = ' + fmt(t.sell);
+  }
+}
+
+/* ------------------------------------------------------------------
+   10. 材质面板
+   ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------
+   10. 材质面板（材料来自成本单）
+   ------------------------------------------------------------------ */
+let mm = { mode: 'browse', row: null, cat: '全部', kw: '', draft: [] };
+
+function openMat(mode, rowKey) {
+  const b = getB();
+  mm.mode = mode;
+  mm.row = rowKey || null;
+  mm.draft = (mode === 'mat' && rowKey)
+    ? (b.rows[rowKey].mats || []).map(m => ({
+        stage: m.cat || '', name: m.name || '', spec: m.spec || '',
+        unit: m.unit || '', price: num(m.price), qty: m.qty
+      }))
+    : [];
+  const want = (mode === 'craft') ? CRAFT_CATS[0].name : (ROW_CAT[rowKey] || '');
+  const stages = costStagesAll();
+  mm.cat = stages.indexOf(want) >= 0 ? want : '全部';
+  mm.kw = '';
+  $('matMask').classList.add('show');
+  renderMat();
+}
+
+function closeMat() { $('matMask').classList.remove('show'); }
+
+/* 材质工艺选择：按 PPT 的分类与单价 */
+function renderCraft() {
+  const b = getB();
+  if (!CRAFT_CATS.some(c => c.name === mm.cat)) mm.cat = CRAFT_CATS[0].name;
+  const cats = $('matCats');
+  cats.innerHTML = CRAFT_CATS.map(c =>
+    '<button class="mcat' + (c.name === mm.cat ? ' active' : '') + '" type="button" data-cat="' + esc(c.name) + '">' + esc(c.name) + '</button>'
+  ).join('');
+  $$('#matCats [data-cat]').forEach(x => x.onclick = () => { mm.cat = x.dataset.cat; renderMat(); });
+
+  const cat = CRAFT_CATS.find(c => c.name === mm.cat) || CRAFT_CATS[0];
+  $('matTitle').textContent = '选择材质工艺 · ' + cat.name;
+
+  const kw = String(mm.kw || '').trim().toLowerCase();
+  const items = cat.items.filter(it => !kw || it.n.toLowerCase().indexOf(kw) >= 0);
+  const list = $('matList');
+  list.innerHTML = items.length
+    ? items.map((it, i) =>
+        '<div class="mrow selectable' + (b.craft === it.n && b.craftCat === cat.name ? ' picked' : '') + '" data-sel="' + i + '">' +
+        '<span class="mn">' + esc(it.n) + '</span>' +
+        '<span class="mp">' + fmt(it.p) + '/㎡</span></div>').join('')
+    : '<div class="mempty">没有匹配的材质工艺</div>';
+
+  $$('#matList [data-sel]').forEach(rowEl => rowEl.onclick = () => {
+    const it = items[+rowEl.dataset.sel];
+    const bb = getB();
+    bb.craft = it.n;
+    bb.craftCat = cat.name;
+    bb.craftPrice = it.p;
+    bb.areaPrice = it.p;
+    save(); closeMat(); renderBudget();
+    toast('已选材质工艺：' + cat.name + ' · ' + it.n + ' ' + fmt(it.p) + '/㎡');
+  });
+
+  const tip = $('matTip');
+  if (tip) tip.textContent = '点击规格即选为材质工艺，并自动匹配面积单价（元/㎡，可手动更改）';
+  const ok = $('matOk');
+  ok.textContent = '关闭';
+  ok.onclick = closeMat;
+  const cc = $('matCancel'); if (cc) cc.style.display = 'none';
+
+  const si = $('matSearch');
+  if (si) {
+    if (si.value !== (mm.kw || '')) si.value = mm.kw || '';
+    si.oninput = () => {
+      mm.kw = si.value;
+      renderMat();
+      const again = $('matSearch');
+      if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
+    };
+  }
+}
+
+function renderMat() {
+  if (mm.mode === 'craft') { renderCraft(); return; }
+  const b = getB();
+  const stages = costStagesAll();
+  if (stages.indexOf(mm.cat) < 0) mm.cat = '全部';
+
+  const cats = $('matCats');
+  cats.innerHTML = stages.map(s =>
+    '<button class="mcat' + (s === mm.cat ? ' active' : '') + '" type="button" data-cat="' + esc(s) + '">' + esc(s) + '</button>'
+  ).join('');
+  $$('#matCats [data-cat]').forEach(x => x.onclick = () => { mm.cat = x.dataset.cat; renderMat(); });
+
+  let title = '材料成本 · ' + mm.cat;
+  if (mm.mode === 'craft') title = '选择材质工艺 · ' + mm.cat;
+  if (mm.mode === 'mat') title = (labelOf(mm.row) || '材料') + ' · ' + mm.cat;
+  $('matTitle').textContent = title;
+
+  const byKw = m => {
+    const kw = String(mm.kw || '').trim().toLowerCase();
+    if (!kw) return true;
+    return ((m.name || '') + ' ' + (m.spec || '') + ' ' + (m.stage || '')).toLowerCase().indexOf(kw) >= 0;
+  };
+  const list = $('matList');
+  const items = costItems(mm.cat).filter(byKw);
+
+  if (mm.mode === 'mat') {
+    if (!items.length) {
+      list.innerHTML = '<div class="mempty">「' + esc(mm.cat) + '」下暂无材料，请在成本单里添加后点右上角「同步成本单」</div>';
+    } else {
+      list.innerHTML = items.map((it, i) => {
+        const key = it.name + '|' + it.spec;
+        const sel = mm.draft.find(m => (m.name || '') + '|' + (m.spec || '') === key);
+        return '<label class="mrow' + (sel ? ' picked' : '') + '">' +
+          '<input class="ck2" type="checkbox" data-pick="' + i + '"' + (sel ? ' checked' : '') + '>' +
+          '<span class="mn">' + esc(it.name) + (it.spec ? ' <em class="mspec">' + esc(it.spec) + '</em>' : '') + '</span>' +
+          '<span class="mp">' + fmt(it.price) + '/' + esc(it.unit || '件') + '</span>' +
+          '<input class="mq" data-qty="' + i + '" value="' + esc(sel ? sel.qty : '') + '" placeholder="数量">' +
+        '</label>';
+      }).join('');
+      $$('#matList [data-pick]').forEach(cb => cb.onchange = () => {
+        const i = +cb.dataset.pick;
+        const it = items[i];
+        const q = list.querySelector('[data-qty="' + i + '"]');
+        if (cb.checked) {
+          if (!mm.draft.some(x => x.name === it.name && (x.spec || '') === (it.spec || ''))) {
+            mm.draft.push({ stage: it.stage, name: it.name, spec: it.spec || '', unit: it.unit || '', price: it.price, qty: q ? q.value : '' });
+          }
+          cb.closest('.mrow').classList.add('picked');
+          if (q) q.focus();
+        } else {
+          mm.draft = mm.draft.filter(x => !(x.name === it.name && (x.spec || '') === (it.spec || '')));
+          cb.closest('.mrow').classList.remove('picked');
+        }
+      });
+      $$('#matList [data-qty]').forEach(inp => inp.oninput = () => {
+        const i = +inp.dataset.qty;
+        const it = items[i];
+        const d = mm.draft.find(x => x.name === it.name && (x.spec || '') === (it.spec || ''));
+        if (d) { d.qty = inp.value; const cb = list.querySelector('[data-pick="' + i + '"]'); if (cb) cb.checked = true; }
+      });
+    }
+  } else if (!items.length) {
+    list.innerHTML = '<div class="mempty">「' + esc(mm.cat) + '」下暂无材料，请在成本单里添加后点「同步成本单」</div>';
+  } else {
+    list.innerHTML = items.map((it, i) => {
+      const picked = mm.mode === 'craft' && b.craft === matLabel(it);
+      return '<div class="mrow' + (mm.mode === 'craft' ? ' selectable' : '') + (picked ? ' picked' : '') + '" data-sel="' + i + '">' +
+        '<span>·</span><span class="mn">' + esc(it.name) + (it.spec ? ' <em class="mspec">' + esc(it.spec) + '</em>' : '') + '</span>' +
+        '<span class="mp">' + fmt(it.price) + '/' + esc(it.unit || '件') + '</span></div>';
+    }).join('');
+    if (mm.mode === 'craft') {
+      $$('#matList [data-sel]').forEach(rowEl => rowEl.onclick = () => {
+        const it = items[+rowEl.dataset.sel];
+        const bb = getB();
+        bb.craft = matLabel(it);
+        bb.craftCat = it.stage || '';
+        bb.areaPrice = it.price;
+        save(); closeMat(); renderBudget();
+      });
+    }
+  }
+
+  const tip = $('matTip');
+  if (tip) {
+    tip.textContent = mm.mode === 'mat'
+      ? (ROW_HINT[mm.row] || '勾选材料并填写数量，可多选').replace(/^[（(]|[）)]$/g, '')
+      : (mm.mode === 'craft' ? '点击规格即选为材质工艺，并自动匹配面积单价' : ('材料成本单价 · 来自成本单 · 共 ' + items.length + ' 条'));
+  }
+
+  const cc0 = $('matCancel'); if (cc0) cc0.style.display = '';
+  const ok = $('matOk');
+  ok.textContent = mm.mode === 'mat' ? '确定' : '关闭';
+  ok.onclick = () => {
+    if (mm.mode === 'mat' && mm.row) {
+      const bb = getB();
+      bb.rows[mm.row].mats = mm.draft
+        .filter(m => String(m.qty).trim() !== '')
+        .map(m => ({
+          cat: m.stage || '', name: m.name, spec: m.spec || '',
+          price: num(m.price), qty: m.qty, unit: m.unit || ''
+        }));
+      save(); closeMat(); renderBudget();
+    } else closeMat();
+  };
+
+  const si = $('matSearch');
+  if (si) {
+    if (si.value !== (mm.kw || '')) si.value = mm.kw || '';
+    si.oninput = () => {
+      mm.kw = si.value;
+      renderMat();
+      const again = $('matSearch');
+      if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
+    };
+  }
+}
+
+/* ------------------------------------------------------------------
+   11. 预算 → 报价记录 / 报客户预算表
+   ------------------------------------------------------------------ */
+function budgetItems() {
+  const b = getB();
+  const t = budgetTotals();
+  const items = [];
+  if (b.style || t.areaCost) {
+    items.push({
+      id: nid(), name: b.style || '主材（面积计价）', material: craftText(b) || '',
+      price: r2(t.areaCost * t.mult), size: b.size || '', data: qf(b.area),
+      note: b.remark || '', desc: '', noteImgs: [], descImgs: [], sel: false
+    });
+  }
+  (ROW_ORDER[b.variant] || []).forEach(k => {
+    const x = t.rows[k];
+    if (!x || !x.total) return;
+    items.push({
+      id: nid(), name: labelOf(k), material: (b.rows[k].mats || []).map(m => matLabel(m) + '×' + m.qty + (m.unit || '')).join('、'),
+      price: r2(x.total * t.mult), size: '', data: '1', note: b.rows[k].note || '',
+      desc: '', noteImgs: [], descImgs: [], sel: false
+    });
+  });
+  if (t.iron) items.push({ id: nid(), name: '铁艺', material: '', price: t.iron, size: '', data: '1', note: '', desc: '', noteImgs: [], descImgs: [], sel: false });
+  if (t.freight) items.push({ id: nid(), name: '运费', material: '', price: t.freight, size: '', data: '1', note: '', desc: '', noteImgs: [], descImgs: [], sel: false });
+  return items;
+}
+
+function budgetToQuoteRecord() {
+  const b = getB();
+  const t = budgetTotals();
+  const items = budgetItems();
+  if (!items.length) { toast('预算表为空：请先填写样式名称、面积或材料'); return; }
+  const sum = items.reduce((s, it) => s + it.price, 0);
+  const diff = r2(t.sell - sum);
+  if (Math.abs(diff) >= 0.01) items[0].price = r2(items[0].price + diff);
+  const rec = {
+    id: nid(), customer: b.customer || '', date: b.date || today(),
+    channel: b.channel || '', delivery: b.delivery || '', address: b.address || '',
+    imgs: (b.imgs || []).slice(), items: items
+  };
+  store.quotes.unshift(rec);
+  activeTab = rec.id;
+  save();
+  toast('已存为报价记录：可在「报价表 · 报价记录」中查看');
+  switchView('quote');
+  switchSubQuote('rec');
+  renderRecs();
+}
+
+function fillCustFromBudget() {
+  const b = getB();
+  const t = budgetTotals();
+  const c = getC();
+  const mult = t.mult || 1;
+  const items = [];
+  if (b.style || t.areaCost) {
+    items.push({
+      id: nid(), name: b.style || '主材（面积计价）', material: craftText(b) || '', size: b.size || '',
+      price: r2(ev(b.areaPrice) * mult), qty: b.area || 0, note: b.remark || ''
+    });
+  }
+  (ROW_ORDER[b.variant] || []).forEach(k => {
+    const x = t.rows[k];
+    if (!x || !x.total) return;
+    items.push({
+      id: nid(), name: labelOf(k),
+      material: (b.rows[k].mats || []).map(m => matLabel(m) + '×' + m.qty + (m.unit || '')).join('、'),
+      size: '', price: r2(x.total * mult), qty: 1, note: b.rows[k].note || ''
+    });
+  });
+  if (!items.length) return false;
+  c.items = items;
+  c.customer = b.customer || ''; c.date = b.date || today();
+  c.delivery = b.delivery || ''; c.address = b.address || '';
+  c.freight = b.freight || '0'; c.iron = b.iron || '0';
+  save();
+  return true;
+}
+
+function budgetToCust() {
+  if (!fillCustFromBudget() && !getC().items.length) {
+    toast('预算表为空：请先填写样式名称、面积或材料');
+    return;
+  }
+  switchSubBudget('cust');
+}
+
+function itemsToCust(list, head) {
+  const c = getC();
+  c.items = list.map(it => ({
+    id: nid(), name: it.name || '', material: it.material || '', size: it.size || '',
+    price: it.price || 0, qty: (it.data && /^\d+(\.\d+)?$/.test(String(it.data).trim())) ? it.data : 1,
+    note: it.note || ''
+  }));
+  c.customer = head.customer || ''; c.date = head.date || today();
+  c.delivery = head.delivery || ''; c.address = head.address || '';
+  save();
+  switchSubBudget('cust');
+}
+
+/* ------------------------------------------------------------------
+   12. 报客户预算表
+   ------------------------------------------------------------------ */
+function custTotals() {
+  const c = getC();
+  const total = c.items.reduce((s, it) => s + ev(it.price) * ev(it.qty), 0);
+  const qty = c.items.reduce((s, it) => s + ev(it.qty), 0);
+  const amount = total + ev(c.freight) + ev(c.iron) + ev(c.install) - ev(c.discount);
+  return { total: total, qty: qty, amount: amount };
+}
+
+function renderCust() {
+  const c = getC();
+  $('cb_customer').value = c.customer || '';
+  $('cb_date').value = c.date || '';
+  $('cb_phone').value = c.phone || '';
+  $('cb_delivery').value = c.delivery || '';
+  $('cb_address').value = c.address || '';
+  $('cb_freight').value = c.freight;
+  $('cb_iron').value = c.iron;
+  $('cb_install').value = c.install;
+  $('cb_discount').value = c.discount;
+
+  const host = $('custPages');
+  if (!c.items.length) {
+    host.innerHTML = '<div class="empty" style="border:1.5px dashed var(--blue-line);margin-bottom:12px">' +
+      '报客户预算表为空<br>可在「报价记录」多选后点【多选合并 · 转报客户预算表】，或在快速预算表点【转为报客户预算表】</div>';
+  } else {
+    const pages = Math.ceil(c.items.length / 4);
+    let html = '';
+    for (let p = 0; p < pages; p++) {
+      const slice = c.items.slice(p * 4, p * 4 + 4);
+      let rows = slice.map((it, i) => {
+        const gi = p * 4 + i;
+        return '<tr>' +
+          '<td class="idx">' + (gi + 1) + '</td>' +
+          '<td><input data-ci="' + gi + '" data-cf="name" value="' + esc(it.name) + '" placeholder="样式名称"></td>' +
+          '<td><input data-ci="' + gi + '" data-cf="material" value="' + esc(it.material) + '" placeholder=""></td>' +
+          '<td><input data-ci="' + gi + '" data-cf="size" value="' + esc(it.size) + '" placeholder=""></td>' +
+          '<td class="num"><input data-ci="' + gi + '" data-cf="price" value="' + esc(it.price) + '" placeholder="0"></td>' +
+          '<td class="num"><input data-ci="' + gi + '" data-cf="qty" value="' + esc(it.qty) + '" placeholder="0"></td>' +
+          '<td class="num" style="font-weight:800;color:#2F5597" data-ci-total="' + gi + '">' + fmt(ev(it.price) * ev(it.qty)) + '</td>' +
+          '<td><input data-ci="' + gi + '" data-cf="note" value="' + esc(it.note) + '" placeholder="备注" style="font-size:11px"></td>' +
+          '<td class="center opscol" style="width:40px"><button class="btn tiny red" data-act="custdel" data-ci="' + gi + '">删</button></td>' +
+        '</tr>';
+      }).join('');
+      for (let k = slice.length; k < 4; k++) {
+        rows += '<tr><td class="idx">' + (p * 4 + k + 1) + '</td><td colspan="8" style="color:#B8C4DA;font-size:12px;text-align:center">—</td></tr>';
+      }
+      const pageImgs = c.pageImgs[p] || [];
+      html += '<div class="cpage">' +
+        '<div class="cpage-photo">' + phBox(pageImgs, 'custpage:' + p, 4) + '</div>' +
+        '<div class="cpage-body"><table>' +
+          '<colgroup><col style="width:6%"><col style="width:22%"><col style="width:18%"><col style="width:12%"><col style="width:11%"><col style="width:9%"><col style="width:12%"><col style="width:9%"><col style="width:5%"></colgroup>' +
+          '<thead><tr><th>序号</th><th>样式名称</th><th>材质工艺</th><th>尺寸</th><th>单价</th><th>数量</th><th>合计</th><th>备注</th><th class="opscol"></th></tr></thead>' +
+          '<tbody>' + rows + '</tbody>' +
+        '</table></div>' +
+      '</div>';
+    }
+    host.innerHTML = html;
+  }
+  const t = custTotals();
+  $('cb_total').textContent = fmt(t.total);
+  $('cb_qty').textContent = qf(t.qty);
+  $('cb_amount').textContent = fmt(Math.max(0, t.amount));
+}
+
+/* ------------------------------------------------------------------
+   13. 订单表
+   ------------------------------------------------------------------ */
+function groupOf(name) {
+  const n = String(name || '');
+  if (/叶子|叶/.test(n)) return 'l';
+  if (/杆|铁丝|花杆/.test(n)) return 's';
+  if (/底座|座/.test(n)) return 'b';
+  return 'h';
+}
+
+function orderFromItems(list, head) {
+  const o = emptyOrder();
+  o.customer = head.customer || '';
+  o.phone = head.phone || '';
+  o.delivery = head.delivery || '';
+  o.address = head.address || '';
+  const rows = [];
+  list.forEach(it => {
+    const g = groupOf(it.name);
+    const dm = String(it.data || '').match(/\d+(\.\d+)?/);
+    const qty = dm ? dm[0] : (ev(it.qty) || 1);
+    const price = ev(it.price);
+    const size = it.size || '';
+    if (g === 'h') {
+      const r = emptyRow(); r.h = { name: it.name || '', size: size, qty: qty, price: price }; rows.push(r);
+    } else if (g === 'l') {
+      const r = emptyRow(); r.l = { size: size, qty: qty, price: price }; rows.push(r);
+    } else if (g === 's') {
+      const r = emptyRow(); r.s = { size: size, qty: qty, price: price }; rows.push(r);
+    } else {
+      const r = emptyRow(); r.b = { qty: qty, price: price }; rows.push(r);
+    }
+    const last = rows[rows.length - 1];
+    last._name = it.name || '';
+    last._note = it.note || '';
+  });
+  const multi = list.some(it => it.color || it.material && /色/.test(String(it.material)));
+  if (list.length > 6 || multi) {
+    o.version = 2;
+    o.v2 = list.map(it => ({
+      id: nid(), name: it.name || '', color: it.color || '', size: it.size || '',
+      qty: ev(it.qty) || 1, unit: '个', price: ev(it.price), disc: '',
+      note: it.note || '', img: []
+    }));
+  } else {
+    o.version = 1;
+    o.rows = rows.length ? rows : [emptyRow(), emptyRow(), emptyRow(), emptyRow()];
+    while (o.rows.length < 4) o.rows.push(emptyRow());
+  }
+  store.order = o;
+  save();
+  switchView('order');
+  switchSubOrder('price');
+  renderOrder();
+}
+
+function oWidthsV1(priceOn) {
+  const w = priceOn
+    ? [13, 8, 6, 8, 8, 8, 6, 8, 8, 8, 6, 8, 8, 6, 8, 8, 7, 7, 12]
+    : [20, 10, 8, 12, 8, 12, 8, 10, 9, 9, 11];
+  const sum = w.reduce((a, b) => a + b, 0);
+  return w.map(x => (x / sum * 100).toFixed(2) + '%');
+}
+
+function v2Final(r) {
+  const auto = ev(r.qty) * ev(r.price);
+  const d = String(r.disc == null ? '' : r.disc).trim();
+  const v = ev(d);
+  return (d === '' || v <= 0) ? auto : v;
+}
+
+function renderOrderTable() {
+  const o = getO();
+  const priceOn = subOrder === 'price';
+  const imgMode = orderVer === 3 || !priceOn;
+  const tbl = $('oTable');
+
+  if (orderVer === 2) {
+    if (!o.v2.length) o.v2 = [emptyV2()];
+    const cols = priceOn
+      ? ['序号', '款式/材质', '颜色', '尺寸', '数量', '单位', '单价', '金额', '折后价', '备注', '参考图']
+      : ['序号', '款式/材质', '颜色', '尺寸', '数量', '单位', '备注', '参考图'];
+    const cw = priceOn
+      ? ['5%', '20%', '8%', '9%', '6%', '6%', '8%', '9%', '8%', '10%', '11%']
+      : ['6%', '26%', '10%', '12%', '8%', '8%', '16%', '14%'];
+    const rows = o.v2.map((r, idx) => {
+      let tr = '<tr><td>' + (idx + 1) + '</td>';
+      tr += '<td><input data-vr="' + idx + '" data-vf="name" value="' + esc(r.name) + '" list="libList" placeholder="款式/材质"></td>';
+      tr += '<td><input data-vr="' + idx + '" data-vf="color" value="' + esc(r.color) + '" placeholder="颜色"></td>';
+      tr += '<td><input data-vr="' + idx + '" data-vf="size" value="' + esc(r.size) + '" placeholder="尺寸"></td>';
+      tr += '<td><input data-vr="' + idx + '" data-vf="qty" value="' + esc(r.qty) + '" placeholder="0"></td>';
+      tr += '<td><input data-vr="' + idx + '" data-vf="unit" value="' + esc(r.unit || '个') + '"></td>';
+      if (priceOn) {
+        tr += '<td><input data-vr="' + idx + '" data-vf="price" value="' + esc(r.price) + '" placeholder="0"></td>';
+        tr += '<td class="st" data-v2sum="' + idx + '">' + fmt(ev(r.qty) * ev(r.price)) + '</td>';
+        tr += '<td><input data-vr="' + idx + '" data-vf="disc" value="' + (ev(r.disc) > 0 ? esc(r.disc) : '') + '" placeholder="' + qf(ev(r.qty) * ev(r.price)) + '"></td>';
+      }
+      tr += '<td><input data-vr="' + idx + '" data-vf="note" value="' + esc(r.note) + '" placeholder="备注" style="font-size:11px"></td>';
+      tr += '<td class="imgcell" data-drop="ov2:' + idx + '" data-max="2"><div class="imgwrap">' +
+        thumbHtml(r.img, 'ov2:' + idx) +
+        '<button class="imgadd" type="button" data-act="addimg" data-key="ov2:' + idx + '">＋</button></div></td>';
+      tr += '</tr>';
+      return tr;
+    }).join('');
+
+    const qtySum = o.v2.reduce((s, r) => s + ev(r.qty), 0);
+    const amtSum = o.v2.reduce((s, r) => s + ev(r.qty) * ev(r.price), 0);
+    const finalSum = o.v2.reduce((s, r) => s + v2Final(r), 0);
+    const grand = Math.max(0, finalSum + ev(o.freight) + ev(o.install));
+    let foot;
+    if (priceOn) {
+      foot = '<tr><th colspan="4">合计</th><th data-v2qty>' + qf(qtySum) + '</th><th></th>' +
+        '<th data-v2amt>' + fmt(amtSum) + '</th><th data-v2disc>' + fmt(finalSum) + '</th>' +
+        '<th>安装<input data-of2="install" value="' + esc(o.install) + '" style="width:56px;border:1px solid #999"></th>' +
+        '<th>运费<input data-of2="freight" value="' + esc(o.freight) + '" style="width:56px;border:1px solid #999"></th>' +
+        '<th data-v2grand>总计：' + fmt(grand) + '</th></tr>';
+    } else {
+      foot = '<tr><th colspan="4">合计</th><th data-v2qty>' + qf(qtySum) + '</th><th colspan="3"></th></tr>';
+    }
+
+    tbl.innerHTML = '<colgroup>' + cw.map(w => '<col style="width:' + w + '">').join('') + '</colgroup>' +
+      '<thead><tr>' + cols.map(c => '<th>' + c + '</th>').join('') + '</tr></thead>' +
+      '<tbody>' + rows + '</tbody><tfoot>' + foot + '</tfoot>';
+    return;
+  }
+
+  /* 版本一 / 版本三：分组网格 */
+  const hs = priceOn ? 5 : 3, ls = priceOn ? 4 : 2, ss = priceOn ? 4 : 2, bs = priceOn ? 3 : 1;
+  if (!o.rows.length) o.rows = [emptyRow(), emptyRow(), emptyRow(), emptyRow()];
+  const lastLabel = imgMode ? '图片' : '备注';
+
+  let head = '<tr>' +
+    '<th colspan="' + hs + '">花头</th>' +
+    '<th colspan="' + ls + '">叶子</th>' +
+    '<th colspan="' + ss + '">杆子</th>' +
+    '<th colspan="' + bs + '">底座</th>' +
+    '<th>运费</th><th>安装</th><th rowspan="2">' + lastLabel + '</th></tr>';
+  head += '<tr><th>名称</th><th>尺寸</th><th>数量</th>' + (priceOn ? '<th>单价</th><th>总价</th>' : '') +
+    '<th>尺寸</th><th>数量</th>' + (priceOn ? '<th>单价</th><th>总价</th>' : '') +
+    '<th>尺寸</th><th>数量</th>' + (priceOn ? '<th>单价</th><th>总价</th>' : '') +
+    '<th>数量</th>' + (priceOn ? '<th>单价</th><th>总价</th>' : '') +
+    '<th><input data-of2="freight" value="' + esc(o.freight) + '" placeholder="0"></th>' +
+    '<th><input data-of2="install" value="' + esc(o.install) + '" placeholder="0"></th></tr>';
+
+  const body = o.rows.map((r, idx) => {
+    const H = r.h || {}, L = r.l || {}, S = r.s || {}, B = r.b || {};
+    let tr = '<tr>';
+    tr += '<td><input data-or="' + idx + '" data-og="h" data-of="name" value="' + esc(H.name) + '" list="libList" placeholder="名称"></td>';
+    tr += '<td><input data-or="' + idx + '" data-og="h" data-of="size" value="' + esc(H.size) + '" placeholder="尺寸"></td>';
+    tr += '<td><input data-or="' + idx + '" data-og="h" data-of="qty" value="' + esc(H.qty) + '" placeholder="0"></td>';
+    if (priceOn) {
+      tr += '<td><input data-or="' + idx + '" data-og="h" data-of="price" value="' + esc(H.price) + '" placeholder="0"></td>';
+      tr += '<td class="st" data-osum="' + idx + '_h">' + fmt(ev(H.qty) * ev(H.price)) + '</td>';
+    }
+    tr += '<td><input data-or="' + idx + '" data-og="l" data-of="size" value="' + esc(L.size) + '" placeholder="尺寸"></td>';
+    tr += '<td><input data-or="' + idx + '" data-og="l" data-of="qty" value="' + esc(L.qty) + '" placeholder="0"></td>';
+    if (priceOn) {
+      tr += '<td><input data-or="' + idx + '" data-og="l" data-of="price" value="' + esc(L.price) + '" placeholder="0"></td>';
+      tr += '<td class="st" data-osum="' + idx + '_l">' + fmt(ev(L.qty) * ev(L.price)) + '</td>';
+    }
+    tr += '<td><input data-or="' + idx + '" data-og="s" data-of="size" value="' + esc(S.size) + '" placeholder="尺寸"></td>';
+    tr += '<td><input data-or="' + idx + '" data-og="s" data-of="qty" value="' + esc(S.qty) + '" placeholder="0"></td>';
+    if (priceOn) {
+      tr += '<td><input data-or="' + idx + '" data-og="s" data-of="price" value="' + esc(S.price) + '" placeholder="0"></td>';
+      tr += '<td class="st" data-osum="' + idx + '_s">' + fmt(ev(S.qty) * ev(S.price)) + '</td>';
+    }
+    tr += '<td><input data-or="' + idx + '" data-og="b" data-of="qty" value="' + esc(B.qty) + '" placeholder="0"></td>';
+    if (priceOn) {
+      tr += '<td><input data-or="' + idx + '" data-og="b" data-of="price" value="' + esc(B.price) + '" placeholder="0"></td>';
+      tr += '<td class="st" data-osum="' + idx + '_b">' + fmt(ev(B.qty) * ev(B.price)) + '</td>';
+    }
+    tr += '<td></td><td></td>';
+    tr += '<td class="imgcell" data-drop="orow:' + idx + '" data-max="2"><div class="imgwrap">' +
+      thumbHtml(r.img, 'orow:' + idx) +
+      '<button class="imgadd" type="button" data-act="addimg" data-key="orow:' + idx + '">＋</button></div></td>';
+    tr += '</tr>';
+    return tr;
+  }).join('');
+
+  const sums = { h: 0, l: 0, s: 0, b: 0 };
+  o.rows.forEach(r => {
+    ['h', 'l', 's', 'b'].forEach(g => {
+      const cell = r[g] || {};
+      sums[g] += ev(cell.qty) * ev(cell.price);
+    });
+  });
+  const grand = sums.h + sums.l + sums.s + sums.b + ev(o.freight) + ev(o.install);
+  const qtyOf = g => o.rows.reduce((s, r) => s + ev((r[g] || {}).qty), 0);
+  const cell = g => priceOn ? fmt(sums[g]) : qf(qtyOf(g));
+  const foot = '<tr>' +
+    '<th colspan="' + (hs - 1) + '">合计</th><th data-ofoot="h">' + cell('h') + '</th>' +
+    '<th colspan="' + (ls - 1) + '"></th><th data-ofoot="l">' + cell('l') + '</th>' +
+    '<th colspan="' + (ss - 1) + '"></th><th data-ofoot="s">' + cell('s') + '</th>' +
+    '<th colspan="' + (bs - 1) + '"></th><th data-ofoot="b">' + cell('b') + '</th>' +
+    '<th data-ofoot="f">' + fmt(o.freight) + '</th><th data-ofoot="i">' + fmt(o.install) + '</th>' +
+    '<th class="st" data-ofoot="grand">' + (priceOn ? '总价 ' + fmt(grand) : '') + '</th></tr>';
+
+  tbl.innerHTML = '<colgroup>' + oWidthsV1(priceOn).map(w => '<col style="width:' + w + '">').join('') + '</colgroup>' +
+    '<thead>' + head + '</thead><tbody>' + body + '</tbody><tfoot>' + foot + '</tfoot>';
+}
+
+function calcOrder() {
+  const o = getO();
+  if (orderVer === 2) {
+    const qtySum = o.v2.reduce((s, r) => s + ev(r.qty), 0);
+    const amtSum = o.v2.reduce((s, r) => s + ev(r.qty) * ev(r.price), 0);
+    const finalSum = o.v2.reduce((s, r) => s + v2Final(r), 0);
+    const grand = Math.max(0, finalSum + ev(o.freight) + ev(o.install));
+    $$('[data-v2sum]').forEach(el => {
+      const r = o.v2[+el.dataset.v2sum];
+      el.textContent = fmt(r ? ev(r.qty) * ev(r.price) : 0);
+    });
+    const m = { v2qty: qf(qtySum), v2amt: fmt(amtSum), v2disc: fmt(finalSum) };
+    Object.keys(m).forEach(k => { const el = document.querySelector('[data-' + k.replace(/([A-Z])/g, '-$1').toLowerCase() + ']'); if (el) el.textContent = m[k]; });
+    const g = document.querySelector('[data-v2grand]');
+    if (g) g.textContent = '总计：' + fmt(grand);
+    return;
+  }
+  $$('[data-osum]').forEach(el => {
+    const [i, g] = el.dataset.osum.split('_');
+    const r = o.rows[+i];
+    const cell = r && r[g] ? r[g] : {};
+    el.textContent = fmt(ev(cell.qty) * ev(cell.price));
+  });
+  const s = { h: 0, l: 0, s: 0, b: 0 };
+  o.rows.forEach(r => ['h', 'l', 's', 'b'].forEach(g => {
+    const cell = r[g] || {};
+    s[g] += ev(cell.qty) * ev(cell.price);
+  }));
+  const grand = s.h + s.l + s.s + s.b + ev(o.freight) + ev(o.install);
+  const priceOn = subOrder === 'price';
+  const qtyOf = g => o.rows.reduce((acc, r) => acc + ev((r[g] || {}).qty), 0);
+  const map = priceOn
+    ? { h: fmt(s.h), l: fmt(s.l), s: fmt(s.s), b: fmt(s.b), f: fmt(o.freight), i: fmt(o.install), grand: '总价 ' + fmt(grand) }
+    : { h: qf(qtyOf('h')), l: qf(qtyOf('l')), s: qf(qtyOf('s')), b: qf(qtyOf('b')), f: fmt(o.freight), i: fmt(o.install), grand: '' };
+  Object.keys(map).forEach(k => {
+    const el = document.querySelector('[data-ofoot="' + k + '"]');
+    if (el) el.textContent = map[k];
+  });
+}
+
+function renderOrder() {
+  const o = getO();
+  if (o.version && +o.version !== orderVer) orderVer = +o.version;
+  $('osVersion').textContent = orderVer === 1 ? '一' : orderVer === 2 ? '二' : '三';
+  $$('[data-ver]').forEach(b => b.classList.toggle('active', +b.dataset.ver === orderVer));
+  $$('#view-order .subtab').forEach(b => b.classList.toggle('active', b.dataset.order === subOrder));
+  $('o_customer').value = o.customer || '';
+  $('o_phone').value = o.phone || '';
+  $('o_delivery').value = o.delivery || '';
+  $('o_address').value = o.address || '';
+  $('o_deposit').value = o.deposit || '';
+  $('o_balance').value = o.balance || '';
+  $('verHint').textContent = subOrder === 'price'
+    ? '订单金额表：显示单价与总价，供客户确认'
+    : '订单制作表：隐藏价格，显示参考图，供内部制作';
+  renderOrderTable();
+}
+
+/* ------------------------------------------------------------------
+   14. 视图切换
+   ------------------------------------------------------------------ */
+function switchView(v) {
+  view = v;
+  $$('.maintab').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  $('view-quote').hidden = v !== 'quote';
+  $('view-budget').hidden = v !== 'budget';
+  $('view-order').hidden = v !== 'order';
+  if (v === 'quote') { renderLib(); if (subQuote === 'rec') renderRecs(); }
+  if (v === 'budget') { if (subBudget === 'quick') renderBudget(); else renderCust(); }
+  if (v === 'order') renderOrder();
+  window.scrollTo(0, 0);
+}
+
+function switchSubQuote(s) {
+  subQuote = s;
+  $$('#view-quote .subtab').forEach(b => b.classList.toggle('active', b.dataset.quote === s));
+  $('paneRec').hidden = s !== 'rec';
+  $('paneLib').hidden = s !== 'lib';
+  if (s === 'rec') renderRecs(); else renderLib();
+}
+
+function switchSubBudget(s) {
+  subBudget = s;
+  $$('#view-budget .subtab').forEach(b => b.classList.toggle('active', b.dataset.budget === s));
+  $('paneQuick').hidden = s !== 'quick';
+  $('paneCust').hidden = s !== 'cust';
+  $('variantSwitch').style.display = s === 'quick' ? '' : 'none';
+  $('btnMatLib').style.display = s === 'quick' ? '' : 'none';
+  if (s === 'quick') renderBudget();
+  else {
+    if (!getC().items.length) fillCustFromBudget();
+    renderCust();
+  }
+}
+
+function switchVariant(v) {
+  const b = getB();
+  b.variant = v;
+  save();
+  renderBudget();
+}
+
+function switchSubOrder(s) {
+  subOrder = s;
+  $$('#view-order .subtab').forEach(b => b.classList.toggle('active', b.dataset.order === s));
+  renderOrder();
+}
+
+function switchVer(v) {
+  orderVer = v;
+  getO().version = v;
+  save();
+  renderOrder();
+}
+
+/* 当前视图重绘（图片变更后） */
+function refresh() {
+  if (view === 'quote') { if (subQuote === 'rec') renderRecs(); else renderLib(); }
+  else if (view === 'budget') { if (subBudget === 'quick') renderBudget(); else renderCust(); }
+  else if (view === 'order') renderOrder();
+}
+
+/* ------------------------------------------------------------------
+   15. 事件：字段写入
+   ------------------------------------------------------------------ */
+function handleInput(el) {
+  const d = el.dataset;
+  if (d.rf !== undefined) {
+    const rec = getRec(d.rec); if (!rec) return;
+    rec[d.rf] = el.value; save(); return;
+  }
+  if (d.k !== undefined && d.item !== undefined) {
+    const rec = getRec(d.rec); if (!rec) return;
+    const it = getItem(rec, d.item); if (!it) return;
+    it[d.k] = el.value;
+    save();
+    if (d.k === 'price') updateRecTotal(d.rec);
+    return;
+  }
+  if (d.bf !== undefined) {
+    const b = getB();
+    setDeep(b, d.bf, el.value);
+    save(); calcBudget(); return;
+  }
+  if (d.lk !== undefined) {
+    const it = store.library.find(x => String(x.id) === String(d.lib));
+    if (!it) return;
+    it[d.lk] = d.lk === 'price' ? el.value : el.value;
+    save(); syncDatalist(); return;
+  }
+  if (d.cf !== undefined && d.ci !== undefined) {
+    const c = getC();
+    const it = c.items[+d.ci]; if (!it) return;
+    it[d.cf] = el.value;
+    save();
+    const cell = document.querySelector('[data-ci-total="' + d.ci + '"]');
+    if (cell) cell.textContent = fmt(ev(it.price) * ev(it.qty));
+    const t = custTotals();
+    $('cb_total').textContent = fmt(t.total);
+    $('cb_qty').textContent = qf(t.qty);
+    $('cb_amount').textContent = fmt(Math.max(0, t.amount));
+    return;
+  }
+  if (d.cust !== undefined) {
+    const c = getC();
+    c[d.cust] = el.value;
+    save();
+    const t = custTotals();
+    $('cb_total').textContent = fmt(t.total);
+    $('cb_qty').textContent = qf(t.qty);
+    $('cb_amount').textContent = fmt(Math.max(0, t.amount));
+    return;
+  }
+  if (d.orm !== undefined) {
+    const o = getO();
+    o[d.orm] = el.value; save(); return;
+  }
+  if (d.og !== undefined && d.or !== undefined) {
+    const o = getO();
+    const r = o.rows[+d.or]; if (!r) return;
+    if (!r[d.og]) r[d.og] = {};
+    r[d.og][d.of] = el.value;
+    save(); calcOrder(); return;
+  }
+  if (d.vr !== undefined && d.vf !== undefined) {
+    const o = getO();
+    const r = o.v2[+d.vr]; if (!r) return;
+    r[d.vf] = el.value;
+    save(); calcOrder(); return;
+  }
+  if (d.of2 !== undefined) {
+    const o = getO();
+    o[d.of2] = el.value;
+    save(); calcOrder(); return;
+  }
+}
+
+/* 名称变更 → 自动带出报价库价格 */
+function handleNameChange(el) {
+  const d = el.dataset;
+  if (d.rf !== undefined) {
+    const rec = getRec(d.rec);
+    if (!rec) return;
+    if (d.rf === 'date' && !el.value) return;
+    return;
+  }
+  if (d.k === 'name' && d.item !== undefined) {
+    const rec = getRec(d.rec); const it = getItem(rec, d.item);
+    if (!rec || !it) return;
+    const lib = findLib(it.name);
+    if (!lib) return;
+    if (!it.material) it.material = lib.material || '';
+    it.price = lib.price;
+    const recEl = document.querySelector('.rec[data-rec="' + rec.id + '"]');
+    if (recEl) {
+      const p = recEl.querySelector('[data-item="' + it.id + '"][data-k="price"]');
+      if (p) p.value = it.price;
+      const m = recEl.querySelector('[data-item="' + it.id + '"][data-k="material"]');
+      if (m) m.value = it.material;
+    }
+    save(); updateRecTotal(rec.id);
+    return;
+  }
+  if (d.bf === 'style') {
+    const b = getB();
+    const lib = findLib(b.style);
+    if (!lib) return;
+    if (!b.craft) b.craft = lib.material || '';
+    if (!ev(b.areaPrice)) b.areaPrice = lib.price;
+    save(); renderBudget();
+    return;
+  }
+  if (d.og === 'h' && d.of === 'name') {
+    const o = getO();
+    const r = o.rows[+d.or];
+    if (!r || !r.h) return;
+    const lib = findLib(r.h.name);
+    if (!lib) return;
+    r.h.price = lib.price;
+    save(); calcOrder();
+    const pi = document.querySelector('[data-or="' + d.or + '"][data-og="h"][data-of="price"]');
+    if (pi) pi.value = lib.price;
+    return;
+  }
+  if (d.vr !== undefined && d.vf === 'name') {
+    const o = getO();
+    const r = o.v2[+d.vr];
+    if (!r) return;
+    const lib = findLib(r.name);
+    if (!lib) return;
+    r.price = lib.price;
+    if (lib.unit) r.unit = lib.unit;
+    save(); calcOrder();
+    const pi = document.querySelector('[data-vr="' + d.vr + '"][data-vf="price"]');
+    if (pi) pi.value = lib.price;
+    const ui = document.querySelector('[data-vr="' + d.vr + '"][data-vf="unit"]');
+    if (ui) ui.value = r.unit;
+    return;
+  }
+}
+
+/* ------------------------------------------------------------------
+   16. 事件绑定
+   ------------------------------------------------------------------ */
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (!el || el.tagName !== 'INPUT') return;
+  if (el.type === 'checkbox') return;
+  handleInput(el);
+});
+
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (!el) return;
+  if (el.type === 'checkbox') {
+    const d = el.dataset;
+    if (d.wire !== undefined) {
+      const b = getB();
+      const w = b.rows.wire;
+      if (el.checked) w.edge = d.wire; else if (w.edge === d.wire) w.edge = '';
+      save(); renderBudget(); return;
+    }
+    if (d.sel !== undefined) {
+      const [rid, iid] = d.sel.split('|');
+      const rec = getRec(rid); const it = getItem(rec, iid);
+      if (it) { it.sel = el.checked; save(); }
+      updateSelCount(); syncSelAll();
+      return;
+    }
+    if (el.id === 'selAll') {
+      const on = el.checked;
+      store.quotes.forEach(q => (q.items || []).forEach(it => { it.sel = on; }));
+      save();
+      $$('[data-sel]').forEach(x => { x.checked = on; });
+      updateSelCount();
+      return;
+    }
+    return;
+  }
+  if (el.tagName === 'SELECT') { handleInput(el); return; }
+  handleNameChange(el);
+});
+
+/* 点击动作分发 */
+document.addEventListener('click', e => {
+  const img = e.target.closest ? e.target.closest('img[data-zoom]') : null;
+  if (img) { showLightbox(img.src); return; }
+
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const d = el.dataset;
+  const act = d.act;
+
+  switch (act) {
+    /* ---- 图片 ---- */
+    case 'addimg': {
+      const arr = imgArray(d.key); if (!arr) return;
+      const dz = el.closest('[data-drop]');
+      const max = dz ? (parseInt(dz.dataset.max || '6', 10) || 6) : 6;
+      pickImages(max, arr.length, urls => {
+        if (!urls.length) return;
+        urls.forEach(u => { if (u) arr.push(u); });
+        save(); refresh();
+      });
+      return;
+    }
+    case 'delimg': {
+      const arr = imgArray(d.key); if (!arr) return;
+      arr.splice(+d.i, 1); save(); refresh(); return;
+    }
+
+    /* ---- 报价记录 ---- */
+    case 'additem': {
+      const rec = getRec(d.rec); if (!rec) return;
+      rec.items.push({ id: nid(), name: '', material: '', price: '', size: '', data: '', note: '', desc: '', noteImgs: [], descImgs: [], sel: false });
+      save(); renderRecs(); return;
+    }
+    case 'delitem': {
+      const rec = getRec(d.rec); if (!rec) return;
+      if (!confirm('确定删除该报价项？')) return;
+      rec.items = rec.items.filter(x => x.id !== d.item);
+      save(); renderRecs(); return;
+    }
+    case 'delrec': {
+      const rec = getRec(d.rec); if (!rec) return;
+      if (!confirm('确定删除整条报价记录？此操作不可撤销。')) return;
+      store.quotes = store.quotes.filter(x => x.id !== d.rec);
+      save(); renderRecs(); return;
+    }
+    case 'tobudget': {
+      const rec = getRec(d.rec); const it = getItem(rec, d.item);
+      if (!rec || !it) return;
+      const b = emptyBudget();
+      b.customer = rec.customer || ''; b.date = rec.date || today();
+      b.channel = rec.channel || ''; b.delivery = rec.delivery || ''; b.address = rec.address || '';
+      b.style = it.name || ''; b.craft = it.material || ''; b.size = it.size || '';
+      b.area = it.data || ''; b.areaPrice = it.price || '';
+      b.imgs = (rec.imgs || []).slice();
+      store.budget = b;
+      save();
+      switchView('budget'); switchSubBudget('quick');
+      toast('已带入快速报价预算表');
+      return;
+    }
+    case 'tocust': {
+      const rec = getRec(d.rec); const it = getItem(rec, d.item);
+      if (!rec || !it) return;
+      itemsToCust([{ name: it.name, material: it.material, size: it.size, price: it.price, qty: 1, note: it.note }], rec);
+      toast('已转为报客户预算表');
+      return;
+    }
+    case 'tocustall': {
+      const rec = getRec(d.rec); if (!rec) return;
+      itemsToCust(rec.items || [], rec);
+      return;
+    }
+    case 'toorderrec': {
+      const rec = getRec(d.rec); if (!rec) return;
+      orderFromItems(rec.items || [], rec);
+      return;
+    }
+
+    /* ---- 报价库 ---- */
+    case 'dellib': {
+      const it = store.library.find(x => String(x.id) === String(d.id));
+      if (!it) return;
+      if (!confirm('确定从报价库删除「' + it.name + '」？')) return;
+      store.library = store.library.filter(x => String(x.id) !== String(d.id));
+      save(); renderLib(); return;
+    }
+
+    /* ---- 预算表 ---- */
+    case 'pickcraft': openMat('craft', null); return;
+    case 'pickmat': openMat('mat', d.row); return;
+    case 'delmat': {
+      const b = getB();
+      b.rows[d.row].mats.splice(+d.i, 1);
+      save(); renderBudget(); return;
+    }
+
+    /* ---- 报客户预算表 ---- */
+    case 'custdel': {
+      const c = getC();
+      c.items.splice(+d.ci, 1);
+      save(); renderCust(); return;
+    }
+  }
+});
+
+/* 灯箱 */
+function showLightbox(src) {
+  const lb = $('lightbox'), im = $('lightboxImg');
+  if (!lb || !im) return;
+  im.src = src; lb.classList.add('show');
+}
+function hideLightbox() {
+  const lb = $('lightbox'), im = $('lightboxImg');
+  if (!lb) return;
+  lb.classList.remove('show'); if (im) im.src = '';
+}
+$('lightbox').addEventListener('click', hideLightbox);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    hideLightbox();
+    closeMat();
+    if (document.body.classList.contains('preview')) togglePreview();
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); saveNow(); toast('已保存'); }
+});
+
+/* ------------------------------------------------------------------
+   17. 打印预览
+   ------------------------------------------------------------------ */
+function togglePreview() {
+  const on = !document.body.classList.contains('preview');
+  document.body.classList.toggle('preview', on);
+  if (on) window.scrollTo(0, 0);
+}
+
+/* ------------------------------------------------------------------
+   18. 初始化
+   ------------------------------------------------------------------ */
+function init() {
+  /* 一级页签 */
+  $$('.maintab').forEach(b => b.onclick = () => switchView(b.dataset.view));
+  /* 二级页签 */
+  $$('#view-quote .subtab').forEach(b => b.onclick = () => switchSubQuote(b.dataset.quote));
+  $$('#view-budget .subtab').forEach(b => b.onclick = () => switchSubBudget(b.dataset.budget));
+  $$('#view-order .subtab').forEach(b => b.onclick = () => switchSubOrder(b.dataset.order));
+  /* 版本 / 材质 */
+  $$('[data-ver]').forEach(b => b.onclick = () => switchVer(+b.dataset.ver));
+  $$('[data-variant]').forEach(b => b.onclick = () => switchVariant(b.dataset.variant));
+
+  /* 报价 */
+  $('btnNewQuote').onclick = () => {
+    const rec = {
+      id: nid(), customer: '', date: today(), channel: '', delivery: '', address: '',
+      imgs: [], items: [{ id: nid(), name: '', material: '', price: '', size: '', data: '', note: '', desc: '', noteImgs: [], descImgs: [], sel: false }]
+    };
+    store.quotes.unshift(rec);
+    save(); switchView('quote'); switchSubQuote('rec'); renderRecs();
+  };
+  $('libSearch').oninput = renderLib;
+  $('btnAddLib').onclick = () => {
+    store.library.unshift({ id: Date.now(), name: '新报价项', material: '', price: 0, unit: '个', note: '' });
+    save(); renderLib();
+    const first = document.querySelector('[data-lib]:not([data-lk="price"])');
+    if (first) first.focus();
+  };
+  $('btnSelToCust').onclick = () => {
+    const sel = selectedItems();
+    if (!sel.length) { toast('请先勾选需要合并的报价项'); return; }
+    const first = sel[0].rec;
+    itemsToCust(sel.map(x => ({
+      name: x.item.name, material: x.item.material, size: x.item.size,
+      price: x.item.price, qty: 1, note: x.item.note
+    })), first);
+    toast('已合并 ' + sel.length + ' 项到报客户预算表');
+  };
+  $('btnSelToOrder').onclick = () => {
+    const sel = selectedItems();
+    if (!sel.length) { toast('请先勾选需要转单的报价项'); return; }
+    orderFromItems(sel.map(x => x.item), sel[0].rec);
+  };
+
+  /* 预算 */
+  $('bz_note').oninput = () => { getB().note = $('bz_note').value; save(); };
+  if ($('bz_warranty')) $('bz_warranty').oninput = () => { getB().warranty = $('bz_warranty').value; save(); };
+  if ($('bz_aftersale')) $('bz_aftersale').oninput = () => { getB().aftersale = $('bz_aftersale').value; save(); };
+  $('btnBudgetToCust').onclick = budgetToCust;
+  $('btnSaveQuote').onclick = budgetToQuoteRecord;
+  $('btnNewBudget').onclick = () => {
+    if (!confirm('创建新预算将清空当前内容，确定继续？')) return;
+    store.budget = emptyBudget();
+    save(); renderBudget();
+  };
+  $('btnMatLib').onclick = () => openMat('browse', null);
+  /* 成本单静默同步，不提供按钮 */
+  $('matClose').onclick = closeMat;
+  $('matCancel').onclick = closeMat;
+  $('matMask').onclick = e => { if (e.target === $('matMask')) closeMat(); };
+
+  /* 报客户预算表 */
+  $('btnBackToRec').onclick = () => { switchView('quote'); switchSubQuote('rec'); };
+  $('btnCustAddRow').onclick = () => {
+    const c = getC();
+    c.items.push({ id: nid(), name: '', material: '', size: '', price: '', qty: '', note: '' });
+    save(); renderCust();
+  };
+  $('btnCustPrint').onclick = () => togglePreview();
+  $('btnCustToOrder').onclick = () => {
+    const c = getC();
+    if (!c.items.length) { toast('报客户预算表为空'); return; }
+    orderFromItems(c.items, c);
+  };
+  ['cb_customer', 'cb_date', 'cb_phone', 'cb_delivery', 'cb_address'].forEach((id, i) => {
+    const f = ['customer', 'date', 'phone', 'delivery', 'address'][i];
+    $(id).dataset.cust = f;
+  });
+  ['cb_freight', 'cb_iron', 'cb_install', 'cb_discount'].forEach(id => {
+    const f = id.replace('cb_', '');
+    $(id).dataset.cust = f;
+  });
+
+  /* 订单 */
+  $('btnOrderPreview').onclick = () => togglePreview();
+  $('btnOrderPrint').onclick = () => window.print();
+  $('btnOrderSave').onclick = () => { saveNow(); toast('订单已保存（本地与云端）'); };
+  $('btnNewOrder').onclick = () => {
+    if (!confirm('新建订单将清空当前订单内容，确定继续？')) return;
+    store.order = emptyOrder();
+    store.order.rows = [emptyRow(), emptyRow(), emptyRow(), emptyRow()];
+    save(); renderOrder();
+  };
+  $('btnOAddRow').onclick = () => {
+    const o = getO();
+    if (orderVer === 2) o.v2.push(emptyV2()); else o.rows.push(emptyRow());
+    save(); renderOrder();
+  };
+  $('btnODelRow').onclick = () => {
+    const o = getO();
+    if (orderVer === 2) {
+      if (o.v2.length <= 1) { toast('至少保留一行'); return; }
+      o.v2.pop();
+    } else {
+      if (o.rows.length <= 1) { toast('至少保留一行'); return; }
+      o.rows.pop();
+    }
+    save(); renderOrder();
+  };
+  ['o_customer:customer', 'o_phone:phone', 'o_delivery:delivery', 'o_address:address', 'o_deposit:deposit', 'o_balance:balance'].forEach(pair => {
+    const [id, f] = pair.split(':');
+    $(id).dataset.orm = f;
+  });
+
+  /* 预览退出 */
+  $('previewExit').onclick = () => togglePreview();
+
+  /* 导入导出 */
+  $('btnExport').onclick = doExport;
+  $('btnImport').onclick = () => $('importFile').click();
+  $('importFile').onchange = doImport;
+
+  /* 离开页面前落盘 */
+  window.addEventListener('beforeunload', e => {
+    if (save._t) {
+      saveNow();
+      e.preventDefault();
+      e.returnValue = '';
+      return '';
+    }
+  });
+
+  /* 首屏 */
+  syncDatalist();
+  renderLib();
+  renderBudget();
+  renderOrder();
+  renderRecs();
+  switchSubQuote('rec');
+  switchSubBudget('quick');
+  switchSubOrder('price');
+
+  pullFromCloud().then(changed => {
+    if (changed) { syncDatalist(); refresh(); renderLib(); }
+    /* 材料成本随成本单同步（静默），随后常驻监听 */
+    pullCostMaterials(true).then(ok => { if (ok) afterCostSync(); });
+    startCostAutoSync();
+  });
+}
+
+/* ------------------------------------------------------------------
+   19. 导入 / 导出
+   ------------------------------------------------------------------ */
+function doExport() {
+  try {
+    ensureIds(store);
+    const imgStore = getImgStore();
+    const clean = extractImages(store, imgStore);
+    setImgStore(imgStore);
+    const full = JSON.parse(JSON.stringify(clean));
+    restoreImages(full, imgStore);
+    const payload = { app: 'bfzy', version: 3, exportedAt: new Date().toISOString(), data: full, imgs: imgStore };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const t = new Date();
+    const stamp = t.getFullYear() + String(t.getMonth() + 1).padStart(2, '0') + String(t.getDate()).padStart(2, '0') +
+      '_' + String(t.getHours()).padStart(2, '0') + String(t.getMinutes()).padStart(2, '0');
+    a.href = url; a.download = '半分纸艺数据备份_' + stamp + '.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1200);
+    toast('已导出（含全部图片）');
+  } catch (e) { reportError('导出失败', e); }
+}
+
+function doImport(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = evt => {
+    try {
+      const payload = JSON.parse(evt.target.result);
+      let data = payload.data ? payload.data : payload;
+      const imgs = payload.imgs || {};
+      if (data.store) data = data.store;
+      if (!confirm('导入将覆盖当前全部数据（并同步到云端），确定继续？')) { e.target.value = ''; return; }
+      const imgStore = Object.assign({}, getImgStore(), imgs);
+      setImgStore(imgStore);
+      store = hydrate(data, imgStore);
+      saveNow();
+      syncDatalist(); renderLib(); renderBudget(); renderOrder(); renderRecs();
+      toast('导入成功');
+    } catch (err) { reportError('导入失败', err); }
+    finally { e.target.value = ''; }
+  };
+  reader.readAsText(file);
+}
+
+init();
+
+</script>
+</body>
+</html>
